@@ -10,6 +10,36 @@ Masaüstü programı veritabanına hiç bağlanmaz; her şeyi API'den ister. Ver
 çalıştığı yerde (Render) durur, işletmelere verilen pakette yoktur. Her işletmenin kendi Render servisi ve kendi
 veritabanı vardır.
 
+## Hızlı test (teslim alan için)
+
+Hazır programlar teslim klasöründeki `Dagitim` klasöründedir (bu klasör GitHub deposunda yoktur, yalnızca teslim
+edilen klasörde bulunur). İkisi de kurulum gerektirmez; .NET programların içindedir.
+
+**1. Bulut sürümü:** `Dagitim\Düzce Bilişim.exe`. Render'daki API'ye ve MongoDB Atlas'taki veritabanına bağlanır,
+internet gerekir. Sunucu 15 dakika kullanılmadıysa uyur; ilk açılışta giriş ekranının gelmesi bir dakika kadar
+sürebilir. Yönetici şifresi teslim eden kişiden alınır.
+
+**2. Yerel sürüm (veritabanı ya da internetle ilgili bir sorun olursa):** `Dagitim\Yedek\Baslat.bat` dosyasına çift
+tıklayın. Bu dosya klasördeki taşınabilir MongoDB'yi (27018 portu), API'yi (5050 portu) ve programı sırayla açar;
+bilgisayarda MongoDB ya da .NET kurulu olması gerekmez. İçinde örnek bir işletmenin (Düzce Bilişim) verileri
+vardır: 4 personel, 12 stok kartı, 15 müşteri, 20 servis kaydı. İş bitince `Kapat.bat` ile kapatın; yalnızca bu
+klasörden açılan programlar kapanır.
+
+| Kullanıcı adı | Şifre | Rol |
+|---|---|---|
+| `admin` | `admin1234` | Yönetici |
+| `emre` | `Sunum2026` | Teknisyen |
+| `selin` | `Sunum2026` | Teknisyen (stok yetkili) |
+| `burak` | `Sunum2026` | Teknisyen |
+| `oguz` | `Sunum2026` | Pasif hesap (giriş yapamaz) |
+
+Yerel sürüm için notlar:
+
+- 5050 portunu kullanan başka bir program (örneğin Visual Studio'dan açılmış API) açıksa önce kapatılmalıdır.
+- Klasörü USB'den değil, bilgisayara kopyalayıp oradan çalıştırmak daha hızlıdır.
+- Çok eski ya da güncellenmemiş bir Windows'ta `mongod.exe` "VCRUNTIME" hatası verirse Microsoft Visual C++
+  Redistributable (x64) paketi kurulmalıdır.
+
 ## Projeler
 
 - `Modeller`: iki tarafın da kullandığı sınıflar (Musteri, ServisKaydi, Parca, Kullanici ...)
@@ -82,3 +112,22 @@ içindedir (yaklaşık 50 MB), karşı bilgisayarda bir şey kurmak gerekmez. "v
   geliri 1 milyon doların altındaki işletmeler için ücretsizdir).
 - "WhatsApp ile bildir" kaydın durumuna uygun mesajı WhatsApp'ta hazır açar; mesajı personel gönderir.
 - Giriş tokenları API'nin belleğinde tutulur; API yeniden başlarsa herkes tekrar giriş yapar.
+
+## Yönetici şifresi unutulursa
+
+Programda "şifremi unuttum" özelliği yoktur. Başka bir yönetici varsa Personel ekranından şifreyi sıfırlayabilir.
+Yoksa şifre veritabanından sıfırlanır:
+
+1. MongoDB Atlas'ta kümenin **Browse Collections** ekranını açın, işletmenin veritabanını (Render'daki
+   `Mongo__VeritabaniAdi`) ve `kullanicilar` koleksiyonunu seçin.
+2. `KullaniciAdi` değeri `admin` olan belgeyi düzenleyin; `SifreHash` alanına aşağıdaki değeri yapıştırın
+   (`admin1234` şifresinin BCrypt özetidir) ve `AktifMi` alanının `true` olduğunu kontrol edip kaydedin:
+
+   ```
+   $2a$11$dTTKxEuo9UHqnoZ6qiSPV.grEDYaWy7Jwy5o17adUMYAkuTG.okmW
+   ```
+
+3. Programa `admin` / `admin1234` ile girin ve menüdeki **Şifre değiştir** ile hemen yeni bir şifre belirleyin.
+   API'nin yeniden başlatılmasına gerek yoktur; şifre her girişte veritabanından okunur.
+
+Başka bir hesabın şifresi de aynı yolla sıfırlanabilir; o hesabın belgesindeki `SifreHash` alanı değiştirilir.
