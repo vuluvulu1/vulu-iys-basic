@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rapor: ne yapıldı / ne görüldü, isteğe bağlı yeni durum ve fotoğraflar. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/ust_cubuk" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtKayit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/soluk_yazi" />
+
+            <TextView style="@style/BolumBasligi" android:text="Açıklama" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/YaziKutusu"
+                android:hint="Ne görüldü, ne yapıldı? (sesle de yazabilirsiniz)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtMetin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="4" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView style="@style/BolumBasligi" android:text="Durum" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/grpDurum"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView style="@style/BolumBasligi" android:text="Fotoğraflar" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/kutuFotograflar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFotografCek"
+                style="@style/IkinciButon"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp"
+                android:text="Fotoğraf çek" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Rapor kaydedildikten sonra değiştirilemez ve silinemez; kayıt geçmişinde arşiv olarak kalır."
+                android:textColor="@color/soluk_yazi"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnKaydet"
+        style="@style/BuyukButon"
+        android:layout_margin="16dp"
+        android:text="Raporu kaydet" />
+</LinearLayout>

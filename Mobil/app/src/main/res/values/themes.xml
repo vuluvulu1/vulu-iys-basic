@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Tema" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/vurgu</item>
+        <item name="colorOnPrimary">@color/arka</item>
+        <item name="colorPrimaryContainer">@color/kutu</item>
+        <item name="colorOnPrimaryContainer">@color/yazi</item>
+        <item name="colorSecondary">@color/vurgu</item>
+        <item name="colorSecondaryContainer">@color/kutu</item>
+        <item name="colorOnSecondaryContainer">@color/yazi</item>
+        <item name="android:colorBackground">@color/arka</item>
+        <item name="colorSurface">@color/yuzey</item>
+        <item name="colorSurfaceContainer">@color/yuzey</item>
+        <item name="colorSurfaceContainerHigh">@color/kutu</item>
+        <item name="colorOnSurface">@color/yazi</item>
+        <item name="colorOnSurfaceVariant">@color/soluk_yazi</item>
+        <item name="colorOutline">@color/soluk_yazi</item>
+        <item name="colorError">@color/kirmizi</item>
+        <item name="android:statusBarColor">@color/yuzey</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Ekranların üstündeki başlık çubuğu (bkz. layout/ust_cubuk.xml). -->
+    <style name="UstCubuk" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/yuzey</item>
+        <item name="titleTextColor">@color/yazi</item>
+        <item name="navigationIconTint">@color/yazi</item>
+    </style>
+
+    <!-- Ana işler için büyük, tek elle kolayca basılan buton. -->
+    <style name="BuyukButon" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <!-- Yan yana üç küçük buton (Ara / WhatsApp / Form): yazı tek satıra sığsın. -->
+    <style name="KucukButon" parent="IkinciButon">
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">10sp</item>
+        <item name="autoSizeMaxTextSize">14sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+    </style>
+
+    <!-- Kenarlıklı ikinci derece buton. -->
+    <style name="IkinciButon" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_height">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:textColor">@color/yazi</item>
+        <item name="strokeColor">@color/vurgu</item>
+    </style>
+
+    <!-- Bölüm başlığı: "Müşteri", "Cihaz", "Geçmiş" ... -->
+    <style name="BolumBasligi">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/vurgu</item>
+    </style>
+
+    <!-- Yazı kutusu (TextInputLayout) -->
+    <style name="YaziKutusu" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="boxStrokeColor">@color/vurgu</item>
+        <item name="hintTextColor">@color/vurgu</item>
+    </style>
+
+    <!-- Bilgi kartı: koyu zemin, yuvarlak köşe -->
+    <style name="Kart">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/kart_zemini</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+</resources>

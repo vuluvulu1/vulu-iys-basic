@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teslim: yapılan işlem, ücret, ödeme ve müşterinin imzası. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/ust_cubuk" />
+
+    <ScrollView
+        android:id="@+id/kaydirma"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtKayit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/soluk_yazi" />
+
+            <TextView style="@style/BolumBasligi" android:text="Yapılan işlem" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/YaziKutusu"
+                android:hint="Cihaza ne yapıldı? (teslim formunda yazar)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtYapilanIslem"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView style="@style/BolumBasligi" android:text="Ücret" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/YaziKutusu"
+                android:hint="İşçilik ücreti (TL)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtIscilik"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/txtToplam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="3dp"
+                android:textColor="@color/yazi"
+                android:textSize="16sp" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/chkOdendi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Ödeme alındı"
+                android:textSize="17sp" />
+
+            <TextView style="@style/BolumBasligi" android:text="Müşteri imzası" />
+
+            <com.vulu.iysmobil.yardimci.ImzaView
+                android:id="@+id/imza"
+                android:layout_width="match_parent"
+                android:layout_height="180dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnImzaTemizle"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:text="İmzayı temizle" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnTeslimEt"
+        style="@style/BuyukButon"
+        android:layout_margin="16dp"
+        android:text="Teslim et" />
+</LinearLayout>

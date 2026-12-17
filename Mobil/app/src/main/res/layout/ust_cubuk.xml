@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alt ekranların başlık çubuğu: geri oku ve ekranın adı. Her ekranın en üstüne <include> ile eklenir. -->
+<com.google.android.material.appbar.MaterialToolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ustCubuk"
+    style="@style/UstCubuk"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize" />

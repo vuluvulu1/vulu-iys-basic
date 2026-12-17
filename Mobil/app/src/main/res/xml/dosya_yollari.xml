@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider'ın kamera uygulamasına ve paylaşma penceresine açabileceği klasörler.
+     İkisi de uygulamanın kendi önbelleğindedir; galeri ya da başka uygulamalar göremez. -->
+<paths>
+    <cache-path name="fotograflar" path="fotograflar/" />
+    <cache-path name="formlar" path="formlar/" />
+</paths>

@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.vulu.iysmobil'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.vulu.iysmobil'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        debug {
+            // Geliştirirken bilgisayardaki API'ye (http://10.0.2.2:5050) şifresiz HTTP ile bağlanılır.
+            manifestPlaceholders = [sifresizBaglanti: 'true']
+        }
+        release {
+            // Gerçek kullanımda API Render'da çalışır ve yalnızca HTTPS kullanılır.
+            manifestPlaceholders = [sifresizBaglanti: 'false']
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.exifinterface:exifinterface:1.4.1'
+
+    // API ile konuşmak için
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+
+    // Fotoğrafları internetten (API'den) yükleyip göstermek için
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+
+    // QR kod ve barkod okumak için
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+}

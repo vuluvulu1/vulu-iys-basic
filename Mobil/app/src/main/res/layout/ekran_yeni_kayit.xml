@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yeni kayıt: yukarıdan aşağı müşteri, cihaz, şikâyet, fotoğraf; en altta Kaydet. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/ust_cubuk" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- 1. Müşteri -->
+            <TextView style="@style/BolumBasligi" android:layout_marginTop="0dp" android:text="1. Müşteri" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/YaziKutusu"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="Telefon">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtTelefon"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="phone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMusteriBul"
+                    style="@style/IkinciButon"
+                    android:layout_width="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="4dp"
+                    android:text="Bul" />
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/YaziKutusu"
+                android:hint="Ad soyad">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtAdSoyad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName|textCapWords"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/txtMusteriDurumu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Telefonu yazıp Bul'a basın. Kayıtlı değilse yeni müşteri olarak eklenir."
+                android:textColor="@color/soluk_yazi"
+                android:textSize="13sp" />
+
+            <!-- 2. Cihaz -->
+            <TextView style="@style/BolumBasligi" android:text="2. Cihaz" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/YaziKutusu"
+                android:hint="Marka / model (örn. iPhone 11)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtCihaz"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/YaziKutusu"
+                android:hint="Seri no / IMEI"
+                app:endIconDrawable="@android:drawable/ic_menu_camera"
+                app:endIconMode="custom"
+                app:endIconContentDescription="Barkod okut"
+                android:id="@+id/kutuSeriNo">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtSeriNo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapCharacters"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:text="Yanında gelenler"
+                android:textColor="@color/soluk_yazi" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/grpAksesuarlar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <!-- 3. Şikâyet -->
+            <TextView style="@style/BolumBasligi" android:text="3. Müşterinin şikâyeti" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/YaziKutusu"
+                android:hint="Sorun ne? (klavyedeki mikrofonla sesle de yazabilirsiniz)">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtSorun"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- 4. Fotoğraf -->
+            <TextView style="@style/BolumBasligi" android:text="4. Cihazın fotoğrafları" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Önü, arkası ve varsa çizik, kırık. Fotoğrafı çıkarmak için üstüne uzun basın."
+                android:textColor="@color/soluk_yazi"
+                android:textSize="13sp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/kutuFotograflar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFotografCek"
+                style="@style/IkinciButon"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp"
+                android:text="Fotoğraf çek" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnKaydet"
+        style="@style/BuyukButon"
+        android:layout_margin="16dp"
+        android:text="Kaydı aç" />
+</LinearLayout>

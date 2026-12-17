@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- usesCleartextTraffic: şifresiz HTTP yalnızca debug derlemede açıktır (bkz. app/build.gradle). -->
+    <application
+        android:name=".VuluUygulamasi"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Tema"
+        android:usesCleartextTraffic="${sifresizBaglanti}">
+
+        <activity
+            android:name=".ekran.GirisActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ekran.AnaActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ekran.YeniKayitActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ekran.KayitDetayActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ekran.RaporActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ekran.ParcaEkleActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ekran.TeslimActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ekran.FotografActivity" android:screenOrientation="portrait" />
+
+        <!-- QR/barkod okuyucu dik tutulan telefonda da çalışsın. -->
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="fullSensor"
+            tools:replace="screenOrientation" />
+
+        <!-- Kameranın fotoğrafı yazdığı ve PDF'lerin paylaşıldığı dosyalar için. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.vulu.iysmobil.dosyalar"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/dosya_yollari" />
+        </provider>
+    </application>
+</manifest>

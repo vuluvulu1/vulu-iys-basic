@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Masaüstü programdaki koyu kahve renklerin aynısı (Masaustu/Tema.cs). -->
+<resources>
+    <color name="arka">#1A110A</color>
+    <color name="yuzey">#2B1A10</color>
+    <color name="kutu">#3A2416</color>
+    <color name="yazi">#F3E6D6</color>
+    <color name="soluk_yazi">#B89A7C</color>
+    <color name="vurgu">#B5804F</color>
+    <color name="kirmizi">#E5604D</color>
+    <color name="yesil">#8BC48A</color>
+    <color name="mavi">#8FB3D9</color>
+</resources>

@@ -124,6 +124,9 @@ public class ServisKayitlariController : ControllerBase
         var ben = await Oturumlar.KullaniciyiBul(Request);
         if (ben == null) return Unauthorized();
 
+        // Kayıt silinince geçmişi ve fotoğrafları da gider; arşiv bozulmasın diye bunu yalnızca yönetici yapabilir.
+        if (!ben.YoneticiMi()) return BadRequest("Servis kaydını yalnızca yönetici silebilir.");
+
         var kayit = await Veritabani.ServisKayitlari.Find(s => s.Id == id).FirstOrDefaultAsync();
         if (kayit == null) return NotFound("Servis kaydı bulunamadı.");
         if (kayit.Parcalar.Count > 0)
@@ -133,6 +136,7 @@ public class ServisKayitlariController : ControllerBase
 
         await Veritabani.ServisKayitlari.DeleteOneAsync(s => s.Id == id);
         await Veritabani.IslemGecmisi.DeleteManyAsync(g => g.ServisKaydiId == id);
+        await Veritabani.Fotograflar.DeleteManyAsync(f => f.ServisKaydiId == id);
         return Ok();
     }
 
@@ -230,6 +234,80 @@ public class ServisKayitlariController : ControllerBase
         return Ok();
     }
 
+    // Mobil uygulamadan gelen rapor: açıklama, isteğe bağlı yeni durum ve fotoğraflar tek seferde gelir.
+    // Geçmişe tek satır olarak yazılır. Geçmiş satırları silinmez ve değiştirilmez; böylece arşiv olarak kalır.
+    // tur = "İmza" gönderilirse gelen resim teslimde müşterinin attığı imza olarak saklanır.
+    [HttpPost("{id}/raporlar")]
+    [RequestSizeLimit(60_000_000)]
+    public async Task<IActionResult> RaporEkle(string id, [FromForm] string? metin, [FromForm] string? durum,
+        [FromForm] string? tur, [FromForm] List<IFormFile>? fotograflar)
+    {
+        var ben = await Oturumlar.KullaniciyiBul(Request);
+        if (ben == null) return Unauthorized();
+
+        var kayit = await Veritabani.ServisKayitlari.Find(s => s.Id == id).FirstOrDefaultAsync();
+        if (kayit == null) return NotFound("Servis kaydı bulunamadı.");
+
+        metin = (metin ?? "").Trim();
+        fotograflar ??= [];
+        bool durumDegisiyor = !string.IsNullOrWhiteSpace(durum) && durum != kayit.Durum;
+
+        // Önce her şeyi kontrol et, sonra kaydet; böylece yarım rapor oluşmaz.
+        if (durumDegisiyor && !ServisDurumlari.Hepsi.Contains(durum!)) return BadRequest("Geçersiz durum.");
+        if (metin == "" && fotograflar.Count == 0 && !durumDegisiyor) return BadRequest("Rapor boş olamaz.");
+        if (fotograflar.Count > 10) return BadRequest("Bir raporda en fazla 10 fotoğraf olabilir.");
+        foreach (IFormFile dosya in fotograflar)
+        {
+            if (dosya.ContentType != "image/jpeg" && dosya.ContentType != "image/png")
+            {
+                return BadRequest("Yalnızca JPEG ya da PNG resim gönderilebilir.");
+            }
+            if (dosya.Length == 0 || dosya.Length > 8_000_000)
+            {
+                return BadRequest("Bir fotoğraf en fazla 8 MB olabilir.");
+            }
+        }
+
+        string fotografTuru = tur == FotografTurleri.Imza ? FotografTurleri.Imza : FotografTurleri.Fotograf;
+        var fotografIdleri = new List<string>();
+        foreach (IFormFile dosya in fotograflar)
+        {
+            using var akis = new MemoryStream();
+            await dosya.CopyToAsync(akis);
+
+            var fotograf = new Fotograf
+            {
+                Id = Veritabani.YeniId(),
+                ServisKaydiId = id,
+                Tur = fotografTuru,
+                Tarih = DateTime.UtcNow,
+                IcerikTuru = dosya.ContentType,
+                Veri = akis.ToArray()
+            };
+            await Veritabani.Fotograflar.InsertOneAsync(fotograf);
+            fotografIdleri.Add(fotograf.Id);
+        }
+
+        var aciklamalar = new List<string>();
+        if (durumDegisiyor)
+        {
+            await Veritabani.ServisKayitlari.UpdateOneAsync(s => s.Id == id,
+                Builders<ServisKaydi>.Update.Set(s => s.Durum, durum));
+            aciklamalar.Add("Durum: " + kayit.Durum + " → " + durum);
+        }
+        if (metin != "")
+        {
+            aciklamalar.Add(metin);
+        }
+        else if (fotografIdleri.Count > 0)
+        {
+            aciklamalar.Add(fotografTuru == FotografTurleri.Imza ? "Müşteri imzası alındı" : "Fotoğraf eklendi");
+        }
+
+        await Veritabani.GecmiseYaz(id, ben, string.Join(" — ", aciklamalar), fotografIdleri);
+        return Ok();
+    }
+
     [HttpGet("{id}/kabul-formu")]
     public async Task<IActionResult> KabulFormu(string id)
     {
@@ -250,7 +328,17 @@ public class ServisKayitlariController : ControllerBase
         var kayit = await Veritabani.ServisKayitlari.Find(s => s.Id == id).FirstOrDefaultAsync();
         if (kayit == null) return NotFound("Servis kaydı bulunamadı.");
 
-        byte[] pdf = ServisFormu.Olustur(kayit, teslimFormu);
+        // Teslim formuna müşterinin mobil uygulamada attığı son imza basılır.
+        byte[]? imza = null;
+        if (teslimFormu)
+        {
+            var imzaFotografi = await Veritabani.Fotograflar
+                .Find(f => f.ServisKaydiId == id && f.Tur == FotografTurleri.Imza)
+                .SortByDescending(f => f.Tarih).FirstOrDefaultAsync();
+            imza = imzaFotografi?.Veri;
+        }
+
+        byte[] pdf = ServisFormu.Olustur(kayit, teslimFormu, imza);
         return File(pdf, "application/pdf");
     }
 

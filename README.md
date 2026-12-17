@@ -49,6 +49,50 @@ Yerel sürüm için notlar:
   aynı görünür ve Özellikler penceresinden değiştirilebilir. `Tema.cs` aynı renkleri kodda kullanmak için sabit
   olarak tutar ve tasarımcının yapamadığı birkaç işi yapar (pencere simgesi, koyu başlık çubuğu, menü üzerine
   gelme rengi, pasif butonların soluk görünmesi).
+- `Mobil`: teknisyenin Android uygulaması (Java, Android Studio). Aşağıda ayrıca anlatılıyor.
+
+## Mobil uygulama (teknisyen)
+
+Teknisyen tezgâhta durur; bilgisayara gitmeden işini telefondan yapar. Masaüstüyle aynı API'ye, aynı hesaplarla
+bağlanır; telefonda girilen her şey masaüstünde de görünür.
+
+- **Yeni kayıt:** telefon numarasıyla müşteri bulunur ya da yeni müşteri eklenir; cihaz, seri no (barkoddan da
+  okunur), yanında gelenler, şikâyet ve cihazın fotoğrafları girilir. Kayıt açılınca kabul formu (QR kodlu PDF)
+  müşteriye WhatsApp vb. ile gönderilebilir.
+- **QR okut:** kabul formundaki QR kod okutulunca kayıt açılır.
+- **Rapor / fotoğraf ekle:** açıklama, yeni durum ve fotoğraflar tek rapor olarak kaydın geçmişine yazılır.
+  Raporlar silinemez ve değiştirilemez; işletmenin arşivi olarak kalır. Masaüstünde geçmişte fotoğraflı satıra
+  çift tıklayınca fotoğraflar görünür.
+- **Parça ekle:** stok görülerek kullanılan parça eklenir, stoktan düşer. Yanlış parça uzun basılarak çıkarılır.
+- **Teslim et:** yapılan işlem, işçilik ücreti, ödeme ve müşterinin ekrana attığı imza. İmza teslim formuna basılır.
+- **Ara / WhatsApp:** müşteriyi tek dokunuşla arama ya da durumuna uygun mesajı WhatsApp'ta hazır açma.
+
+Fotoğraflar telefonda küçültülüp (en fazla 1600 px) MongoDB'deki `fotograflar` koleksiyonuna yazılır. Telefonun
+galerisine düşmez, yüklendikten sonra telefondan silinir. 30 dakika kullanılmayan uygulamada oturum kapanır.
+
+Çalıştırmak için önce API'yi telefonun erişebileceği şekilde başlatın, sonra `Mobil` klasörünü Android Studio ile
+açıp emülatörde çalıştırın:
+
+```bash
+dotnet run --project Api --launch-profile mobil
+```
+
+Emülatör bilgisayara `http://10.0.2.2:5050/` adresinden ulaşır (varsayılan). Gerçek telefonda giriş ekranının
+altındaki "Sunucu" yazısına dokunup bilgisayarın ağdaki adresini (örn. `http://192.168.1.20:5050/`) ya da
+işletmenin Render adresini yazın. Şifresiz HTTP yalnızca debug derlemede açıktır.
+
+## Güvenlik: neden her şey API'den geçiyor
+
+Masaüstü ve mobil uygulama veritabanını hiç bilmez; MongoDB bağlantı dizesi yalnızca API'de (Render'da ortam
+değişkeni olarak) durur. Uygulamalar sadece API'nin izin verdiği işlemleri yapabilir. Tek API iki uygulamaya
+birden hizmet verir; kurallar (yetki, stok düşme, geçmişe yazma) tek yerde olduğu için iki tarafta da aynı çalışır.
+
+- Giriş ve işletme adı dışındaki her istek geçerli bir token ister; token 8 saat kullanılmazsa geçersiz olur.
+- Şifreler BCrypt ile saklanır ve API cevaplarında hiç gönderilmez.
+- Aynı kullanıcı adıyla üst üste 5 yanlış şifre girilirse o kullanıcı adı 5 dakika kilitlenir.
+- Rapor ve fotoğraflar sonradan değiştirilemez; kayıt geçmişi arşiv olarak kalır. Bir servis kaydını
+  (geçmişi ve fotoğraflarıyla) yalnızca yönetici silebilir.
+- Fotoğraflar da token olmadan açılamaz.
 
 ## Bu bilgisayarda çalıştırma (geliştirme)
 

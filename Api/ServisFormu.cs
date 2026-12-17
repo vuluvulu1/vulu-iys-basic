@@ -2,6 +2,7 @@ using Modeller;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
+using QRCoder;
 
 namespace Api;
 
@@ -13,7 +14,8 @@ public static class ServisFormu
     private const string Bakir = "#b5804f";
     private const string Gri = "#777777";
 
-    public static byte[] Olustur(ServisKaydi kayit, bool teslimFormu)
+    // musteriImzasi: teslimde müşterinin telefona attığı imza (PNG). Yoksa null; imza alanı boş çizgi olarak kalır.
+    public static byte[] Olustur(ServisKaydi kayit, bool teslimFormu, byte[]? musteriImzasi = null)
     {
         string baslik = teslimFormu ? "CİHAZ TESLİM FORMU" : "SERVİS KABUL FORMU";
 
@@ -25,7 +27,7 @@ public static class ServisFormu
                 sayfa.Margin(40);
                 sayfa.DefaultTextStyle(yazi => yazi.FontSize(10));
 
-                sayfa.Header().Element(ust => UstKisim(ust, baslik, kayit));
+                sayfa.Header().Element(ust => UstKisim(ust, baslik, kayit, teslimFormu));
 
                 sayfa.Content().PaddingVertical(10).Column(sutun =>
                 {
@@ -50,7 +52,7 @@ public static class ServisFormu
                         KabulBilgileri(sutun, kayit);
                     }
 
-                    sutun.Item().PaddingTop(30).Element(alt => ImzaAlanlari(alt, teslimFormu));
+                    sutun.Item().PaddingTop(30).Element(alt => ImzaAlanlari(alt, teslimFormu, musteriImzasi));
                 });
 
                 sayfa.Footer().AlignCenter().Text(yazi =>
@@ -63,10 +65,17 @@ public static class ServisFormu
         return belge.GeneratePdf();
     }
 
-    private static void UstKisim(IContainer alan, string baslik, ServisKaydi kayit)
+    private static void UstKisim(IContainer alan, string baslik, ServisKaydi kayit, bool teslimFormu)
     {
         alan.BorderBottom(2).BorderColor(Bakir).PaddingBottom(8).Row(satir =>
         {
+            // Kabul formunda kayıt numarasının QR kodu olur. Form ya da etiketi cihaza yapıştırılır;
+            // teknisyen mobil uygulamada "QR okut" ile kaydı hemen açar.
+            if (!teslimFormu)
+            {
+                satir.ConstantItem(70).PaddingRight(10).Image(QrKodu(kayit.No));
+            }
+
             satir.RelativeItem().Column(sol =>
             {
                 sol.Item().Text(Isletme.Ad).FontSize(16).Bold().FontColor(Kahve);
@@ -138,7 +147,7 @@ public static class ServisFormu
         Satir(sutun, "Ödeme", kayit.OdendiMi ? "Ödendi" : "Ödenmedi");
     }
 
-    private static void ImzaAlanlari(IContainer alan, bool teslimFormu)
+    private static void ImzaAlanlari(IContainer alan, bool teslimFormu, byte[]? musteriImzasi)
     {
         string sol = teslimFormu ? "Cihazı teslim alan (müşteri)" : "Cihazı teslim eden (müşteri)";
         string sag = teslimFormu ? "Cihazı teslim eden (işletme)" : "Cihazı teslim alan (işletme)";
@@ -146,19 +155,35 @@ public static class ServisFormu
         alan.Row(satir =>
         {
             satir.Spacing(40);
-            satir.RelativeItem().Element(kutu => ImzaKutusu(kutu, sol));
-            satir.RelativeItem().Element(kutu => ImzaKutusu(kutu, sag));
+            satir.RelativeItem().Element(kutu => ImzaKutusu(kutu, sol, musteriImzasi));
+            satir.RelativeItem().Element(kutu => ImzaKutusu(kutu, sag, null));
         });
     }
 
-    private static void ImzaKutusu(IContainer alan, string baslik)
+    // imza null değilse çizginin üstüne müşterinin telefonda attığı imza basılır.
+    private static void ImzaKutusu(IContainer alan, string baslik, byte[]? imza)
     {
         alan.Column(sutun =>
         {
             sutun.Item().Text(baslik).SemiBold();
             sutun.Item().Text("Ad soyad / imza").FontSize(8).FontColor(Gri);
-            sutun.Item().Height(60).BorderBottom(1).BorderColor(Gri);
+            if (imza == null)
+            {
+                sutun.Item().Height(60).BorderBottom(1).BorderColor(Gri);
+            }
+            else
+            {
+                sutun.Item().Height(60).BorderBottom(1).BorderColor(Gri).AlignLeft().Image(imza).FitArea();
+            }
         });
+    }
+
+    // Kayıt numarasını taşıyan QR kodunu PNG olarak üretir.
+    private static byte[] QrKodu(string metin)
+    {
+        using var uretici = new QRCodeGenerator();
+        using QRCodeData veri = uretici.CreateQrCode(metin, QRCodeGenerator.ECCLevel.M);
+        return new PngByteQRCode(veri).GetGraphic(10);
     }
 
     private static void Bolum(ColumnDescriptor sutun, string baslik)

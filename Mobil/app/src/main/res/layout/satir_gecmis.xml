@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Geçmişte bir satır (rapor): kim, ne zaman, ne yazdı ve fotoğrafları. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Kart"
+    android:layout_marginBottom="8dp"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/txtUst"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/soluk_yazi"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/txtAciklama"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/yazi"
+        android:textSize="15sp" />
+
+    <HorizontalScrollView
+        android:id="@+id/kaydirmaResimler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/kutuResimler"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+</LinearLayout>

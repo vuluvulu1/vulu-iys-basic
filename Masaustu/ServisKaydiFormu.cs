@@ -15,6 +15,7 @@ namespace Masaustu
             InitializeComponent();
             Tema.Uygula(this);
             this.kayitId = kayitId;
+            dgvGecmis.CellDoubleClick += dgvGecmis_CellDoubleClick;
         }
 
         private async void Form_Load(object sender, EventArgs e)
@@ -213,9 +214,28 @@ namespace Masaustu
             dgvGecmis.Rows.Clear();
             foreach (IslemKaydi satir in gecmis)
             {
-                dgvGecmis.Rows.Add(Yardimci.Tarih(satir.Tarih), satir.KullaniciAdi, satir.Aciklama);
+                // Mobil uygulamadan gelen raporlarda fotoğraf olabilir; satıra çift tıklanınca gösterilir.
+                string aciklama = satir.Aciklama;
+                if (satir.FotografIdleri.Count > 0)
+                {
+                    aciklama += "\n[" + satir.FotografIdleri.Count + " fotoğraf, görmek için çift tıklayın]";
+                }
+                int sira = dgvGecmis.Rows.Add(Yardimci.Tarih(satir.Tarih), satir.KullaniciAdi, aciklama);
+                dgvGecmis.Rows[sira].Tag = satir;
             }
             dgvGecmis.ClearSelection();
+        }
+
+        private void dgvGecmis_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+            if (dgvGecmis.Rows[e.RowIndex].Tag is IslemKaydi satir && satir.FotografIdleri.Count > 0)
+            {
+                new FotografFormu(satir).ShowDialog(this);
+            }
         }
 
         // Parça işleminden sonra kaydı API'den yeniden okur.

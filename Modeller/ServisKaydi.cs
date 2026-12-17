@@ -69,6 +69,10 @@ public class IslemKaydi
     public DateTime Tarih { get; set; } = DateTime.UtcNow;
     public string KullaniciAdi { get; set; } = "";
     public string Aciklama { get; set; } = "";
+
+    // Mobil uygulamadan eklenen raporun fotoğrafları (ve teslimdeki imza). Fotoğrafın kendisi
+    // "fotograflar" koleksiyonunda durur; burada yalnızca numaraları tutulur.
+    public List<string> FotografIdleri { get; set; } = [];
 }
 
 public static class ServisDurumlari
