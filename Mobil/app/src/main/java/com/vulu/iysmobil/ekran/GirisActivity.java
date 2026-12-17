@@ -113,7 +113,7 @@ public class GirisActivity extends AppCompatActivity {
         txtSunucu.setText("Sunucu: " + Oturum.sunucuAdresi() + "  (değiştir)");
     }
 
-    // Sunucu adresi bir kere ayarlanır: emülatörde http://10.0.2.2:5050/, gerçek kurulumda Render adresi.
+    // Varsayılan sunucu Render adresidir. Bilgisayarda çalışan API ile denemek için emülatörde http://10.0.2.2:5050/ yazılır.
     private void sunucuAdresiniSor() {
         EditText kutu = new EditText(this);
         kutu.setInputType(InputType.TYPE_TEXT_VARIATION_URI);

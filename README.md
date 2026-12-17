@@ -70,16 +70,17 @@ bağlanır; telefonda girilen her şey masaüstünde de görünür.
 Fotoğraflar telefonda küçültülüp (en fazla 1600 px) MongoDB'deki `fotograflar` koleksiyonuna yazılır. Telefonun
 galerisine düşmez, yüklendikten sonra telefondan silinir. 30 dakika kullanılmayan uygulamada oturum kapanır.
 
-Çalıştırmak için önce API'yi telefonun erişebileceği şekilde başlatın, sonra `Mobil` klasörünü Android Studio ile
-açıp emülatörde çalıştırın:
+Uygulama varsayılan olarak `https://vulu-iys-basic.onrender.com/` adresindeki API'ye bağlanır; masaüstü
+programıyla aynı API'yi ve aynı kayıtları kullanır. `Mobil` klasörünü Android Studio ile açıp çalıştırmak yeterlidir.
+
+Bilgisayarda çalışan API ile denemek için API'yi telefonun erişebileceği şekilde başlatın:
 
 ```bash
 dotnet run --project Api --launch-profile mobil
 ```
 
-Emülatör bilgisayara `http://10.0.2.2:5050/` adresinden ulaşır (varsayılan). Gerçek telefonda giriş ekranının
-altındaki "Sunucu" yazısına dokunup bilgisayarın ağdaki adresini (örn. `http://192.168.1.20:5050/`) ya da
-işletmenin Render adresini yazın. Şifresiz HTTP yalnızca debug derlemede açıktır.
+Sonra giriş ekranının altındaki "Sunucu" yazısına dokunup emülatörde `http://10.0.2.2:5050/`, gerçek telefonda
+bilgisayarın ağdaki adresini (örn. `http://192.168.1.20:5050/`) yazın. Şifresiz HTTP yalnızca debug derlemede açıktır.
 
 ## Güvenlik: neden her şey API'den geçiyor
 

@@ -9,8 +9,9 @@ import com.vulu.iysmobil.model.GirisCevabi;
 // Uygulama kapatılıp açılsa da oturum devam eder; 30 dakika kullanılmazsa kapanır.
 public class Oturum {
 
-    // Emülatörde 10.0.2.2, uygulamanın çalıştığı bilgisayarın kendisi demektir.
-    public static final String VARSAYILAN_ADRES = "http://10.0.2.2:5050/";
+    // Uygulama varsayılan olarak işletmenin Render'daki API'sine bağlanır.
+    // (Emülatörde bilgisayardaki API için http://10.0.2.2:5050/ kullanılır; 10.0.2.2 bilgisayarın kendisidir.)
+    public static final String VARSAYILAN_ADRES = "https://vulu-iys-basic.onrender.com/";
 
     private static final long ZAMAN_ASIMI = 30 * 60 * 1000; // 30 dakika (milisaniye)
 
