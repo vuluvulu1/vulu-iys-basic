@@ -8,10 +8,20 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
 
 builder.Services.AddControllers();
 
+// Tarayıcılar yalnızca vulu sitesinin adresinden gelen isteklere izin verir.
+// Adresler virgülle ayrılır: Render'da Site__Adres ortam değişkeni.
+string[] siteAdresleri = (builder.Configuration["Site:Adres"] ?? "")
+    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+builder.Services.AddCors(secenekler => secenekler.AddDefaultPolicy(kural => kural
+    .WithOrigins(siteAdresleri)
+    .WithHeaders("Content-Type", "Authorization")
+    .WithMethods("GET", "POST", "PUT", "DELETE")));
+
 var app = builder.Build();
 
 // Veritabanına bağlan ve hiç çalışan yoksa ilk hesabı oluştur.
 await Veritabani.Baslat(builder.Configuration);
 
+app.UseCors();
 app.MapControllers();
 app.Run();
