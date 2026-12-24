@@ -265,3 +265,118 @@ img, svg { max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Ana sayfa ---------- */
+.giris-bolumu { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 80px; }
+.giris-bolumu h1 {
+  margin: 0;
+  font-size: clamp(38px, 4.6vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -1.5px;
+  font-weight: 700;
+}
+.giris-bolumu .giris-metni { margin-top: 24px; font-size: 19px; max-width: 540px; }
+
+/* Program ve telefon görseli (HTML ile çizilir, ekran okuyucuya gizli) */
+.vitrin { position: relative; padding: 0 0 56px; }
+.vitrin-pencere {
+  margin-left: 80px;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+.vitrin-telefon {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 188px;
+  background: #120b06;
+  border: 6px solid var(--kutu);
+  border-radius: 30px;
+  padding: 16px 12px 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .vitrin-telefon { display: none; }
+  .vitrin-pencere { margin-left: 0; }
+  .dar-ekranda-gizli { display: none !important; }
+  .akis-ok { display: none; }
+  .vitrin { padding-bottom: 16px; }
+}
+
+.kimler-icin .kap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 36px;
+  align-items: center;
+  padding-top: 26px;
+  padding-bottom: 26px;
+  font-size: 16px;
+  color: var(--soluk);
+}
+
+.akis { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; margin-top: 44px; }
+.akis-kutu { flex: 1 1 260px; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 16px; padding: 24px; }
+.akis-kutu.orta { background: var(--kutu); border-color: var(--cizgi-acik); }
+.akis-kutu strong { display: block; font-family: var(--baslik-fontu); font-size: 20px; font-weight: 600; }
+.akis-kutu p { margin: 8px 0 0; color: var(--soluk); }
+.akis-ok { flex: 0 0 40px; display: flex; align-items: center; justify-content: center; color: #8a6a50; }
+
+.adimlar { list-style: none; margin: 56px 0 0; padding: 0; }
+.adimlar li { display: flex; gap: 16px; }
+.adim-no {
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--vurgu);
+  color: var(--arka);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.on-izleme { position: relative; margin-top: 36px; border: 1px solid var(--cizgi); border-radius: 18px; overflow: hidden; background: var(--yuzey); }
+.on-izleme-perde {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26, 17, 10, 0.55);
+}
+.tablo-kucuk { width: 100%; min-width: 620px; font-size: 14px; text-align: left; border: 1px solid var(--cizgi-koyu); border-radius: 10px; border-collapse: separate; border-spacing: 0; overflow: clip; }
+.tablo-kucuk th { padding: 10px 12px; color: var(--soluk-2); font-weight: 500; border-bottom: 1px solid var(--cizgi-koyu); background: var(--arka-2); }
+.tablo-kucuk td { padding: 10px 12px; border-bottom: 1px solid var(--yuzey); white-space: nowrap; }
+.tablo-kucuk tbody tr:last-child td { border-bottom: 0; }
+
+.durum-devam { color: var(--mavi); }
+.durum-tamam { color: var(--yesil); }
+.durum-teslim { color: var(--soluk-2); }
+.durum-iptal { color: var(--kirmizi-acik); }
+
+.fiyat-karti { max-width: 520px; margin: 40px auto 0; background: var(--yuzey); border: 1px solid var(--cizgi-acik); border-radius: 20px; padding: 36px; }
+.fiyat-listesi { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.fiyat-listesi li { display: flex; gap: 12px; }
+.fiyat-listesi svg { flex: 0 0 20px; margin-top: 3px; }
+
+.talep-formu {
+  flex: 1 1 480px;
+  min-width: 0;
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: 20px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 18px;
+}
+.talep-formu .tam-satir { grid-column: 1 / -1; }
+@media (max-width: 480px) {
+  .talep-formu { padding: 22px; }
+}
