@@ -1,0 +1,267 @@
+/* vulu İYS sitesinin ortak stilleri: renkler, fontlar ve bütün sayfalarda kullanılan parçalar. */
+
+/* ---------- Fontlar (sitenin kendi dosyaları; Google'a istek gitmez) ---------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fontlar/inter-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fontlar/inter-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(../fontlar/space-grotesk-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(../fontlar/space-grotesk-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Renkler (programın kahve paleti) ---------- */
+:root {
+  --arka: #1a110a;
+  --arka-2: #21160d;
+  --yuzey: #2b1a10;
+  --kutu: #3a2416;
+  --cizgi: #4a3020;
+  --cizgi-koyu: #3a2416;
+  --cizgi-acik: #6e4a30;
+  --yazi: #f3e6d6;
+  --soluk: #d9c3ab;
+  --soluk-2: #b89a7c;
+  --vurgu: #b5804f;
+  --vurgu-acik: #c99463;
+  --mavi: #8fb3d9;
+  --yesil: #8bc48a;
+  --kirmizi: #e5604d;
+  --kirmizi-acik: #ee8a78;
+  --baslik-fontu: "Space Grotesk", system-ui, sans-serif;
+}
+
+/* ---------- Temel ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--arka);
+  color: var(--yazi);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.55;
+  /* Kısa sayfalarda alt bilgi ekranın altında dursun. */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1 0 auto; }
+
+a { color: #e0b88d; }
+a:hover { color: var(--yazi); }
+
+h1, h2, h3 { font-family: var(--baslik-fontu); }
+
+img, svg { max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--vurgu);
+  outline-offset: 2px;
+}
+
+/* Yalnızca ekran okuyucuların okuduğu metin */
+.ekran-okuyucu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.kap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Düğmeler ---------- */
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--yazi);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.dugme:hover { filter: brightness(1.12); color: var(--yazi); }
+.dugme:disabled { opacity: 0.6; cursor: wait; filter: none; }
+
+.dugme-ana { background: var(--vurgu); color: var(--arka); font-weight: 700; }
+.dugme-ana:hover { color: var(--arka); }
+
+.dugme-cizgili { border-color: var(--cizgi-acik); }
+
+.dugme-buyuk { min-height: 52px; padding: 0 24px; border-radius: 12px; font-size: 17px; }
+
+/* ---------- Üst çubuk ---------- */
+.ust-cubuk { border-bottom: 1px solid var(--cizgi-koyu); }
+
+.ust-cubuk .kap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 36px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--yazi);
+  text-decoration: none;
+}
+.logo-vulu { font-family: var(--baslik-fontu); font-weight: 700; font-size: 28px; letter-spacing: -0.5px; }
+.logo-iys { font-family: var(--baslik-fontu); font-weight: 600; font-size: 15px; color: var(--vurgu-acik); letter-spacing: 1px; }
+
+.ust-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  flex: 1 1 auto;
+  font-size: 15px;
+}
+.ust-menu a { color: var(--soluk); text-decoration: none; padding: 10px 0; }
+.ust-menu a:hover { color: var(--yazi); }
+
+.ust-dugmeler { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Bölümler ---------- */
+.bolum { max-width: 1200px; margin: 0 auto; padding: 96px 24px; }
+
+.bolum-koyu {
+  background: var(--arka-2);
+  border-top: 1px solid var(--cizgi-koyu);
+  border-bottom: 1px solid var(--cizgi-koyu);
+}
+
+.ust-baslik { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--vurgu-acik); }
+
+.baslik {
+  margin: 0;
+  font-family: var(--baslik-fontu);
+  font-size: clamp(30px, 4vw, 40px);
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+}
+
+.giris-metni { margin: 16px 0 0; font-size: 18px; color: var(--soluk); max-width: 620px; }
+
+.soluk { color: var(--soluk); }
+.soluk-2 { color: var(--soluk-2); }
+
+.izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--en-dar, 300px)), 1fr));
+  gap: 20px;
+}
+
+.kart { background: var(--yuzey); border-radius: 16px; padding: 28px; }
+.kart h3 { margin: 18px 0 8px; font-size: 21px; }
+.kart p { margin: 0; color: var(--soluk); }
+
+.kart-cizgili { border: 1px solid var(--cizgi-koyu); border-radius: 16px; padding: 26px; }
+
+/* ---------- Form ---------- */
+.alan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.girdi {
+  width: 100%;
+  min-height: 46px;
+  background: var(--arka);
+  border: 1px solid #5a3c27;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--yazi);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+}
+.girdi:focus { outline: 2px solid var(--vurgu); outline-offset: 1px; }
+
+.onay-kutusu { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--vurgu); flex: 0 0 20px; }
+
+/* Botlar için görünmez tuzak alanı: ekranda ve ekran okuyucuda yok. */
+.tuzak { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.sonuc { min-height: 1.5em; margin: 0; font-size: 15px; }
+.sonuc.basarili { color: var(--yesil); }
+.sonuc.hatali { color: var(--kirmizi-acik); }
+
+/* ---------- Sık sorulanlar ---------- */
+.sss { display: flex; flex-direction: column; border-top: 1px solid var(--cizgi-koyu); }
+.sss details { border-bottom: 1px solid var(--cizgi-koyu); padding: 20px 0; }
+.sss summary { cursor: pointer; list-style: none; font-weight: 600; font-size: 18px; }
+.sss summary::-webkit-details-marker { display: none; }
+.sss summary::after { content: "+"; float: right; color: var(--vurgu-acik); }
+.sss details[open] summary::after { content: "–"; }
+.sss p { margin: 10px 0 0; color: var(--soluk); }
+
+/* ---------- Alt bilgi ---------- */
+.alt-bilgi { border-top: 1px solid var(--cizgi-koyu); }
+.alt-bilgi .kap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 28px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  font-size: 15px;
+  color: var(--soluk-2);
+}
+.alt-bilgi-sutun { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- Metin sayfası (KVKK) ---------- */
+.metin-sayfasi { max-width: 860px; margin: 0 auto; padding: 72px 24px 96px; }
+.metin-sayfasi h1 { margin: 0 0 24px; font-size: clamp(32px, 5vw, 44px); letter-spacing: -1px; line-height: 1.1; }
+.metin-sayfasi p { color: var(--soluk); font-size: 17px; }
+
+/* ---------- Hareket azaltma ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
