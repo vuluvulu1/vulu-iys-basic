@@ -290,3 +290,11 @@ test("rapor: en çok 10 parça", () => {
   const d = { kayitlar: [{ durum: "Tamamlandı", acilisTarihi: gunOnce(1), teknisyenAdi: "A", iscilikUcreti: 0, odendiMi: false, parcalar }] };
   assert.strictEqual(k.rapor(d, gunOnce(2), BUGUN).enCokKullanilanParcalar.length, 10);
 });
+
+test("teslimBilgisiHatasi: teslimEt'in ilk denetimleri, aynı sırayla ve aynı metinlerle", () => {
+  assert.strictEqual(k.teslimBilgisiHatasi({ yapilanIslem: "  ", iscilikUcreti: "abc" }), "Cihaza yapılan işlemi yazın; teslim formunda yer alır.");
+  assert.strictEqual(k.teslimBilgisiHatasi({ yapilanIslem: "Ekran değişti", iscilikUcreti: "abc" }), "İşçilik ücretini sayı olarak yazın.");
+  assert.strictEqual(k.teslimBilgisiHatasi({ yapilanIslem: "Ekran değişti", iscilikUcreti: "-5" }), "Ücret eksi olamaz.");
+  assert.strictEqual(k.teslimBilgisiHatasi({ yapilanIslem: "Ekran değişti", iscilikUcreti: "350,50" }), null);
+  assert.strictEqual(k.teslimBilgisiHatasi({ yapilanIslem: "Ekran değişti", iscilikUcreti: "" }), null);
+});

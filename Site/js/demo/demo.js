@@ -43,6 +43,9 @@ function ciz() {
     dugme.setAttribute("aria-pressed", String(dugme.dataset.gorunum === gorunum));
   }
   odagiYerlestir(kok, odakAdi, secim);
+  // Kural hatası formun altında kalmasın.
+  const uyari = kok.querySelector('[role="alert"]');
+  if (uyari) uyari.scrollIntoView({ block: "nearest" });
 }
 
 // Yeniden çizimden sonra odak aynı data-odak değerli öğeye, imleç de aynı yere döner (arama kutusu yazarken odağı kaybetmez).
@@ -159,12 +162,25 @@ function durumRozeti(durum) {
   return '<span class="durum-rozeti ' + (DURUM_SINIFI[durum] || "") + '">' + kacis(durum) + "</span>";
 }
 
-// Yalnızca demonun kendi ürettiği resimler (telefonda çekilen örnek fotoğraflar, imza) gösterilir.
+// Telefonda rapora eklenen "fotoğraflar": gerçek fotoğraf değil, sitede çizilmiş basit cihaz görselleri.
+const ORNEK_FOTOGRAFLAR = [
+  { adres: "img/ornek-ekran.svg", ad: "Kırık ekran" },
+  { adres: "img/ornek-kasa.svg", ad: "Laptop kasası" },
+  { adres: "img/ornek-etiket.svg", ad: "Seri no etiketi" },
+];
+
+// Yalnızca demonun kendi ürettiği resimler gösterilir: örnek fotoğraflar ve tuvalde atılan imza.
 function fotograflarHtml(fotograflar) {
-  const resimler = (fotograflar || []).filter((f) => /^data:image\//.test(f));
+  const resimler = (fotograflar || []).map((f) => {
+    const ornek = ORNEK_FOTOGRAFLAR.find((o) => o.adres === f);
+    if (ornek) return { adres: f, alt: "Örnek fotoğraf: " + ornek.ad };
+    // Demoda tuvalden gelen tek resim müşterinin imzasıdır.
+    if (/^data:image\/png;base64,/.test(f)) return { adres: f, alt: "Müşteri imzası" };
+    return null;
+  }).filter(Boolean);
   if (resimler.length === 0) return "";
   return '<div class="gecmis-fotograflari">' +
-    resimler.map((f) => '<img src="' + kacis(f) + '" alt="Kayda eklenen görsel" width="72" height="72">').join("") +
+    resimler.map((r) => '<img src="' + kacis(r.adres) + '" alt="' + kacis(r.alt) + '" width="72" height="72">').join("") +
     "</div>";
 }
 
@@ -178,9 +194,9 @@ function girdiAlani(etiket, ad, deger, ek) {
     kacis(deger === undefined || deger === null ? "" : deger) + '" ' + (ek || "") + "></div>";
 }
 
-function metinAlani(etiket, ad, deger) {
+function metinAlani(etiket, ad, deger, ek) {
   return '<div class="alan"><label for="' + alanKimligi(ad) + '">' + etiket + "</label>" +
-    '<textarea class="girdi" rows="3" id="' + alanKimligi(ad) + '" name="' + ad + '" data-odak="' + alanKimligi(ad) + '">' +
+    '<textarea class="girdi" rows="3" id="' + alanKimligi(ad) + '" name="' + ad + '" data-odak="' + alanKimligi(ad) + '" ' + (ek || "") + ">" +
     kacis(deger || "") + "</textarea></div>";
 }
 
@@ -270,4 +286,4 @@ if (typeof document !== "undefined") {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { formVerisi, durumRozeti, fotograflarHtml };
+if (typeof module !== "undefined") module.exports = { formVerisi, durumRozeti, fotograflarHtml, ORNEK_FOTOGRAFLAR };

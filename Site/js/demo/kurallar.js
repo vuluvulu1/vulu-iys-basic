@@ -190,18 +190,31 @@ function durumDegistir(durum, kayitId, yeniDurum, kim, zaman) {
   return null;
 }
 
+// Yazılan işçilik ücretini sayıya çevirir: boş 0 sayılır, virgül de ondalık ayırıcıdır. Sayı değilse NaN.
+function iscilikSayisi(deger) {
+  const metin = String(deger === undefined || deger === null ? "" : deger).trim().replace(",", ".");
+  return metin === "" ? 0 : Number(metin);
+}
+
+// Teslimin kayda bakmadan yapılan denetimleri. Telefon imzayı bunlardan sonra denetler.
+function teslimBilgisiHatasi(bilgi) {
+  if (String(bilgi.yapilanIslem || "").trim() === "") return "Cihaza yapılan işlemi yazın; teslim formunda yer alır.";
+  const iscilik = iscilikSayisi(bilgi.iscilikUcreti);
+  if (Number.isNaN(iscilik)) return "İşçilik ücretini sayı olarak yazın.";
+  if (iscilik < 0) return "Ücret eksi olamaz.";
+  return null;
+}
+
 // Teslim: yapılan işlem, işçilik ve ödeme yazılır, durum "Teslim edildi" olur.
 // Telefondan teslimde müşterinin imzası da geçmişe eklenir (gerçek uygulamadaki gibi).
 function teslimEt(durum, kayitId, bilgi, kim, zaman) {
   const kayit = kayitBul(durum, kayitId);
   if (!kayit) return "Kayıt bulunamadı.";
   if (kayit.durum === "Teslim edildi") return "Bu kayıt zaten teslim edildi.";
-  const yapilanIslem = String(bilgi.yapilanIslem || "").trim();
-  if (yapilanIslem === "") return "Cihaza yapılan işlemi yazın; teslim formunda yer alır.";
-  const metin = String(bilgi.iscilikUcreti === undefined || bilgi.iscilikUcreti === null ? "0" : bilgi.iscilikUcreti).trim().replace(",", ".");
-  const iscilik = metin === "" ? 0 : Number(metin);
-  if (Number.isNaN(iscilik)) return "İşçilik ücretini sayı olarak yazın.";
-  if (iscilik < 0) return "Ücret eksi olamaz.";
+  const hata = teslimBilgisiHatasi(bilgi);
+  if (hata) return hata;
+  const yapilanIslem = String(bilgi.yapilanIslem).trim();
+  const iscilik = iscilikSayisi(bilgi.iscilikUcreti);
 
   let aciklama = "Durum: " + kayit.durum + " → Teslim edildi";
   const fotograflar = [];
@@ -304,6 +317,6 @@ function rapor(durum, baslangic, bitis) {
 if (typeof module !== "undefined") {
   module.exports = {
     SERVIS_DURUMLARI, gunBasi, toplamTutar, ozet, kayitAra, kayitBulNo, musteriAra, musteriEkle, kayitAc,
-    parcaEkle, parcaCikar, durumDegistir, teslimEt, raporEkle, notEkle, whatsappMesaji, rapor,
+    parcaEkle, parcaCikar, durumDegistir, teslimBilgisiHatasi, teslimEt, raporEkle, notEkle, whatsappMesaji, rapor,
   };
 }
