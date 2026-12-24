@@ -11,11 +11,14 @@ import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
-import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
 import com.vulu.iysmobil.R;
+import com.vulu.iysmobil.model.Durumlar;
 import com.vulu.iysmobil.model.ServisKaydi;
 import com.vulu.iysmobil.yardimci.Api;
 import com.vulu.iysmobil.yardimci.Cevap;
@@ -27,11 +30,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 // Ana ekran: yeni kayıt, QR okutma ve kayıt listesi.
-// Kayıtlar ekran her açıldığında API'den alınır; arama telefonda, yazarken anında yapılır.
+// Kayıtlar ekran her açıldığında ve liste aşağı çekildiğinde API'den alınır.
+// Arama ve durum filtresi telefonda, anında yapılır.
 public class AnaActivity extends TemelActivity {
 
     private EditText edtArama;
-    private MaterialButtonToggleGroup grpFiltre;
+    private ChipGroup grpFiltre;
+    private SwipeRefreshLayout yenile;
     private TextView txtBos;
     private final KayitAdapter adapter = new KayitAdapter();
     private List<ServisKaydi> tumKayitlar = new ArrayList<>();
@@ -56,6 +61,10 @@ public class AnaActivity extends TemelActivity {
         edtArama = findViewById(R.id.edtArama);
         grpFiltre = findViewById(R.id.grpFiltre);
         txtBos = findViewById(R.id.txtBos);
+        yenile = findViewById(R.id.yenile);
+        yenile.setColorSchemeResources(R.color.vurgu);
+        yenile.setProgressBackgroundColorSchemeResource(R.color.yuzey);
+        yenile.setOnRefreshListener(this::kayitlariGetir);
 
         RecyclerView lstKayitlar = findViewById(R.id.lstKayitlar);
         lstKayitlar.setLayoutManager(new LinearLayoutManager(this));
@@ -66,11 +75,7 @@ public class AnaActivity extends TemelActivity {
         findViewById(R.id.btnQrOkut).setOnClickListener(v -> qrOkuyucuyuAc());
         findViewById(R.id.btnCikis).setOnClickListener(v -> cikisYap());
 
-        grpFiltre.addOnButtonCheckedListener((grup, butonId, secildi) -> {
-            if (secildi) {
-                listeyiFiltrele();
-            }
-        });
+        grpFiltre.setOnCheckedStateChangeListener((grup, seciliIdler) -> listeyiFiltrele());
         edtArama.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -96,23 +101,63 @@ public class AnaActivity extends TemelActivity {
     }
 
     private void kayitlariGetir() {
+        yenile.setRefreshing(true);
         Api.servis().kayitlar(null).enqueue(new Cevap<List<ServisKaydi>>(this) {
             @Override
             public void basarili(List<ServisKaydi> kayitlar) {
-                tumKayitlar = kayitlar;
+                yenile.setRefreshing(false);
+                tumKayitlar = kayitlar != null ? kayitlar : new ArrayList<>();
+                cipSayilariniYaz();
                 listeyiFiltrele();
+            }
+
+            @Override
+            public void basarisiz() {
+                yenile.setRefreshing(false);
             }
         });
     }
 
-    // Arama kutusuna ve "Açık işler / Tümü" seçimine göre listeyi süzer.
+    // Seçili çipe göre kaydın listede görünüp görünmeyeceği.
+    private boolean filtreyeUyar(ServisKaydi kayit, int cipId) {
+        if (cipId == R.id.cipTumu) return true;
+        if (cipId == R.id.cipAcik) return !kayit.kapaliMi();
+        String durum = cipDurumu(cipId);
+        return durum != null && durum.equals(kayit.durum);
+    }
+
+    // Durum çipinin karşılık geldiği durum adı ("Açık işler" ve "Tümü" için null).
+    private String cipDurumu(int cipId) {
+        if (cipId == R.id.cipBeklemede) return Durumlar.BEKLEMEDE;
+        if (cipId == R.id.cipDevam) return Durumlar.DEVAM_EDIYOR;
+        if (cipId == R.id.cipTamamlandi) return Durumlar.TAMAMLANDI;
+        if (cipId == R.id.cipTeslim) return Durumlar.TESLIM_EDILDI;
+        if (cipId == R.id.cipIptal) return Durumlar.IPTAL_EDILDI;
+        return null;
+    }
+
+    // Her çipin yanına o filtredeki kayıt sayısını yazar: "Beklemede (3)".
+    private void cipSayilariniYaz() {
+        String[] adlar = {"Açık işler", "Beklemede", "Devam ediyor", "Tamamlandı", "Teslim edildi", "İptal edildi", "Tümü"};
+        int[] idler = {R.id.cipAcik, R.id.cipBeklemede, R.id.cipDevam, R.id.cipTamamlandi, R.id.cipTeslim, R.id.cipIptal, R.id.cipTumu};
+        for (int i = 0; i < idler.length; i++) {
+            int sayi = 0;
+            for (ServisKaydi kayit : tumKayitlar) {
+                if (filtreyeUyar(kayit, idler[i])) sayi++;
+            }
+            Chip cip = findViewById(idler[i]);
+            cip.setText(adlar[i] + " (" + sayi + ")");
+        }
+    }
+
+    // Arama kutusuna ve seçili durum çipine göre listeyi süzer.
     private void listeyiFiltrele() {
         String aranan = edtArama.getText().toString().trim().toLowerCase(Yardimci.TURKCE);
-        boolean sadeceAciklar = grpFiltre.getCheckedButtonId() == R.id.btnAcikIsler;
+        int seciliCip = grpFiltre.getCheckedChipId();
 
         List<ServisKaydi> gosterilecek = new ArrayList<>();
         for (ServisKaydi kayit : tumKayitlar) {
-            if (sadeceAciklar && kayit.kapaliMi()) {
+            if (!filtreyeUyar(kayit, seciliCip)) {
                 continue;
             }
             String metin = (kayit.no + " " + kayit.musteriAdi + " " + kayit.musteriTelefon + " "
@@ -123,6 +168,7 @@ public class AnaActivity extends TemelActivity {
         }
 
         adapter.kayitlariGoster(gosterilecek);
+        txtBos.setText(tumKayitlar.isEmpty() ? "Kayıt yok." : "Bu filtreye uyan kayıt yok.");
         txtBos.setVisibility(gosterilecek.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
