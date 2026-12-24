@@ -50,6 +50,8 @@ Yerel sürüm için notlar:
   olarak tutar ve tasarımcının yapamadığı birkaç işi yapar (pencere simgesi, koyu başlık çubuğu, menü üzerine
   gelme rengi, pasif butonların soluk görünmesi).
 - `Mobil`: teknisyenin Android uygulaması (Java, Android Studio). Aşağıda ayrıca anlatılıyor.
+- `Site`, `SiteApi`: vulu yazılımın kendi web sitesi ve onun küçük API'si. İşletme programından ayrıdır;
+  aşağıda "vulu web sitesi" bölümünde anlatılıyor.
 
 ## Mobil uygulama (teknisyen)
 
@@ -187,6 +189,86 @@ içindedir (yaklaşık 50 MB), karşı bilgisayarda bir şey kurmak gerekmez. "v
   geliri 1 milyon doların altındaki işletmeler için ücretsizdir).
 - "WhatsApp ile bildir" kaydın durumuna uygun mesajı WhatsApp'ta hazır açar; mesajı personel gönderir.
 - Giriş tokenları API'nin belleğinde tutulur; API yeniden başlarsa herkes tekrar giriş yapar.
+
+## vulu web sitesi
+
+vulu yazılımın vulu İYS'yi tanıttığı ve sattığı site. Üç parçası var:
+
+- **Tanıtım sayfası** (`Site/index.html`): ürünün anlatımı, fiyat, sık sorulanlar, WhatsApp/telefon ve demo talep
+  formu. Form, talebi `SiteApi`'ye gönderir.
+- **Canlı demo** (`Site/demo.html`): masaüstü programı ve teknisyen telefonu, tarayıcıda çalışan bir benzeri.
+  Örnek veriler eski OrnekVeri programındaki "Düzce Bilişim" servisidir (`Site/js/demo/veri.js`). Ziyaretçinin
+  demoda yaptığı her şey **yalnızca kendi tarayıcısında** durur: sunucuya hiçbir şey gitmez, sayfa yenilenince ya
+  da "Baştan başlat"a basılınca örnek veriler geri gelir.
+- **vulu yönetim** (`Site/yonetim.html`): vulu çalışanlarının demo taleplerini izlediği sayfa (durum, not, arama,
+  KVKK için silme), çalışan hesapları ve şifre değiştirme. Sitenin hiçbir sayfası buraya bağlantı vermez; arama
+  motorlarına kapalıdır.
+
+Site düz HTML, CSS ve JavaScript'tir; derleme adımı ve npm paketi yoktur. `SiteApi` kendi veritabanını
+(`vulu_site`) kullanır; işletmelerin API'lerine ve veritabanlarına hiç bağlanmaz.
+
+### Bu bilgisayarda çalıştırma
+
+1. MongoDB'yi açın (varsayılan `mongodb://localhost:27017`). Atlas için `SiteApi/appsettings.Local.ornek.json`
+   dosyasını `appsettings.Local.json` adıyla kopyalayıp bağlantı dizesini yazın (git'e girmez).
+2. API'yi başlatın (5070 portunda açılır):
+
+   ```bash
+   dotnet run --project SiteApi --launch-profile http
+   ```
+
+3. Siteyi açın ve tarayıcıda `http://localhost:5500` adresine gidin:
+
+   ```bash
+   python3 -m http.server 5500 --directory Site
+   ```
+
+Site `localhost` üzerinden açıldığında kendiliğinden yerel API'ye (`http://localhost:5070`) bağlanır.
+Veritabanında hiç çalışan yoksa ilk açılışta `vulu` / `vulu1234` hesabı oluşturulur (`SiteApi/appsettings.json`
+içindeki `IlkCalisan`). `yonetim.html`'de bu hesapla girip hemen **Şifre değiştir** ile yeni şifre belirleyin.
+
+### Testler
+
+```bash
+dotnet test SiteApi.Tests                      # sunucunun kuralları (veritabanı gerekmez)
+node --test "Site.Tests/*.test.js"             # sitenin ve demonun kuralları
+node --test "Site.Tests/tarayici/*.test.js"    # tarayıcıda sayfalar (Playwright ve Chromium gerekir)
+```
+
+Tarayıcı testleri siteyi kendileri açar ve API'yi taklit eder; çalışan bir API ya da 5500 portunda açık bir sunucu
+gerekmez.
+
+### Render'a kurulum (bir kez)
+
+1. "New → Blueprint" ile bu depo seçilir ve Blueprint dosya yolu olarak `render-vulu.yaml` verilir. İki servis
+   açılır: `vulu-site-api` (Docker, `SiteApi/Dockerfile`) ve `vulu-site` (statik site, `Site/` klasörü).
+2. Render şu değerleri ister:
+   - `Mongo__BaglantiDizesi`: Atlas bağlantı dizesi (işletmelerin kümesi kullanılabilir; veritabanı adı
+     `vulu_site` olarak ayrıdır).
+   - `IlkCalisan__KullaniciAdi`, `IlkCalisan__Sifre`: ilk vulu çalışanı hesabı. Boş bırakılırsa örnek hesap
+     (`vulu` / `vulu1234`) açılır ve sunucu günlüğüne bir uyarı yazılır; o durumda girip hemen şifreyi değiştirin.
+   - `Site__Adres`: statik sitenin adresi, örn. `https://vulu-site.onrender.com` (alan adı bağlanırsa o da
+     virgülle eklenir). API yalnızca bu adreslerden gelen tarayıcı isteklerine izin verir.
+3. `Site/js/ayarlar.js` içindeki `apiAdresi`, `vulu-site-api`'nin Render adresine eşit olmalıdır (şu an
+   `https://vulu-site-api.onrender.com`). Render başka bir adres verirse bu satır değiştirilip gönderilir.
+
+Ücretsiz planda API 15 dakika istek almayınca uyur. Ana sayfa açılır açılmaz API'yi arka planda uyandırır;
+yönetim sayfası uyanmasını "Sunucu hazırlanıyor..." yazarak bekler.
+
+### Yayından önce doldurulacak yerler
+
+Sitede köşeli parantezli yer tutucular var; yayından önce gerçek bilgilerle değiştirilir:
+
+| Yer tutucu | Dosya |
+|---|---|
+| `[FİYAT]`, `[DÖNEM]` | `Site/index.html` |
+| `[FİYATLANDIRMA AÇIKLAMASI · örn. işletme başına aylık ya da yıllık]` | `Site/index.html` |
+| `[EK HİZMET · örn. kurulum desteği]` | `Site/index.html` |
+| `[WHATSAPP_NUMARASI]` (ör. `905551112233`, başında + olmadan) | `Site/index.html`, `Site/demo.html`, `Site/kvkk.html`, `Site/js/site.js` |
+| `[TELEFON]`, `[E-POSTA]`, `[ADRES]` | `Site/index.html`, `Site/demo.html`, `Site/kvkk.html` (`[TELEFON]` ayrıca `Site/js/site.js`) |
+| `[KVKK_METNİ]` | `Site/kvkk.html` (bir hukukçunun hazırlayacağı aydınlatma metni) |
+
+Hepsini bulmak için: `grep -rnIE "\[(FİYAT|DÖNEM|EK HİZMET|WHATSAPP_NUMARASI|TELEFON|E-POSTA|ADRES|KVKK_METNİ)" Site`
 
 ## Yönetici şifresi unutulursa
 

@@ -3,4 +3,6 @@
   <Project Path="Masaustu/Masaustu.csproj" />
   <Project Path="Modeller/Modeller.csproj" />
   <Project Path="Paketleyici/Paketleyici.csproj" />
+  <Project Path="SiteApi/SiteApi.csproj" />
+  <Project Path="SiteApi.Tests/SiteApi.Tests.csproj" />
 </Solution>

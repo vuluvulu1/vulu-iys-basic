@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vulu İYS · Canlı demo</title>
+<meta name="description" content="vulu İYS'yi tarayıcınızda deneyin: masaüstü programı ve teknisyen telefonu, örnek bir servisin verileriyle. Kurulum ve kayıt gerekmez.">
+<meta property="og:title" content="vulu İYS · Canlı demo">
+<meta property="og:description" content="Masaüstü programını ve teknisyen telefonunu tarayıcınızda deneyin.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="fontlar/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+
+<header class="ust-cubuk">
+<div class="kap">
+<a class="logo" href="index.html"><span class="logo-vulu">vulu</span><span class="logo-iys">İYS</span></a>
+<nav class="ust-menu" aria-label="Ana menü">
+<a href="index.html#ozellikler">Özellikler</a>
+<a href="index.html#nasil">Nasıl çalışır</a>
+<a href="demo.html" aria-current="page">Canlı demo</a>
+<a href="index.html#fiyat">Fiyat</a>
+<a href="index.html#sss">Sık sorulanlar</a>
+</nav>
+<div class="ust-dugmeler">
+<a class="dugme dugme-cizgili" href="index.html#talep">Demo talep et</a>
+<a class="dugme dugme-ana" href="https://wa.me/[WHATSAPP_NUMARASI]?text=Merhaba%2C%20vulu%20%C4%B0YS%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
+WhatsApp</a>
+</div>
+</div>
+</header>
+
+<main class="demo-sayfasi">
+<div class="demo-giris">
+<div class="demo-giris-metni">
+<h1 class="demo-baslik">Canlı demo · <span>Düzce Bilişim</span> <span class="soluk-2">(örnek servis)</span></h1>
+<p>Bir kayda tıklayın, teslim edin, filtreleyin. Burada yaptıklarınız yalnızca sizin tarayıcınızda kalır; "Baştan başlat" her şeyi geri alır.</p>
+</div>
+<div class="demo-dugmeleri">
+<div class="gorunum-secici" role="group" aria-label="Demo görünümü">
+<button type="button" data-gorunum="masaustu" aria-pressed="true">Masaüstü programı</button>
+<button type="button" data-gorunum="telefon" aria-pressed="false">Teknisyen telefonu</button>
+</div>
+<button type="button" class="dugme dugme-cizgili" id="bastan-baslat">Baştan başlat</button>
+</div>
+</div>
+
+<div id="demo-alani">
+<noscript><p class="demo-noscript">Canlı demo için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+</div>
+</main>
+
+<footer class="alt-bilgi" id="iletisim">
+<div class="kap">
+<div>
+<div class="logo"><span class="logo-vulu" style="font-size: 24px">vulu</span><span style="color: var(--yazi)">yazılım</span></div>
+<p style="margin: 8px 0 0">Teknik servisler için yönetim programları.</p>
+</div>
+<div class="alt-bilgi-sutun"><span>[ADRES]</span><span>[TELEFON] · [E-POSTA]</span><span>WhatsApp: [WHATSAPP_NUMARASI]</span></div>
+<div class="alt-bilgi-sutun"><a href="kvkk.html">KVKK aydınlatma metni</a><span>© 2026 vulu yazılım</span></div>
+</div>
+</footer>
+
+<script src="js/yardimci.js"></script>
+<script src="js/demo/kurallar.js"></script>
+<script src="js/demo/veri.js"></script>
+<script src="js/demo/masaustu.js"></script>
+<script src="js/demo/imza.js"></script>
+<script src="js/demo/telefon.js"></script>
+<script src="js/demo/demo.js"></script>
+</body>
+</html>
