@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>vulu yönetim · demo talepleri</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1a110a}
+a{color:#e0b88d}a:hover{color:#f3e6d6}
+.y-t{border-collapse:separate;border-spacing:0;overflow:clip}
+.y-t tbody tr:last-child td{border-bottom:0}
+.y-t td,.y-t th{white-space:nowrap}
+.y-in{box-sizing:border-box;background:#1a110a;border:1px solid #5a3c27;border-radius:10px;padding:10px 12px;color:#f3e6d6;font:inherit;font-size:14px}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #f3e6d6; background: #1a110a; line-height: 1.5; min-height: 790px">
+
+<header style="background: #21160d; border-bottom: 1px solid #3a2416">
+<div style="padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">vulu</span><span style="font-size: 14px; color: #c99463; font-weight: 600">yönetim</span></div>
+<div style="flex: 1 1 auto"></div>
+<span style="font-size: 14px; color: #d9c3ab">Giriş yapan: <span style="color: #f3e6d6; font-weight: 600">[vulu çalışanı]</span></span>
+<button type="button" style="min-height: 40px; padding: 0 14px; border: 1px solid #6e4a30; border-radius: 9px; background: transparent; color: #f3e6d6; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Çıkış yap</button>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap">
+<nav aria-label="Yönetim menüsü" style="flex: 1 1 200px; max-width: 220px; padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: #d9c3ab; border-right: 1px solid #3a2416">
+<a href="#talepler" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 8px; background: #3a2416; color: #f3e6d6; text-decoration: none; font-weight: 600">Demo talepleri <span style="background: #b5804f; color: #1a110a; border-radius: 999px; padding: 0 8px; font-size: 12px; font-weight: 700">3</span></a>
+<a href="#talepler" style="padding: 10px 12px; color: #d9c3ab; text-decoration: none">Şifre değiştir</a>
+</nav>
+
+<main id="talepler" style="flex: 999 1 720px; min-width: 0; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 620px; min-width: 0">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600">Demo talepleri</h1>
+<p style="margin: 4px 0 0; color: #b89a7c; font-size: 14px">Sitedeki formdan gelen başvurular. En yenisi en üstte.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 20px">
+<div style="background: #2b1a10; border-radius: 12px; padding: 14px"><div style="font-size: 13px; color: #b89a7c">Yeni</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #e0b88d">3</div></div>
+<div style="background: #2b1a10; border-radius: 12px; padding: 14px"><div style="font-size: 13px; color: #b89a7c">Arandı</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">2</div></div>
+<div style="background: #2b1a10; border-radius: 12px; padding: 14px"><div style="font-size: 13px; color: #b89a7c">Demo kuruldu</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">1</div></div>
+<div style="background: #2b1a10; border-radius: 12px; padding: 14px"><div style="font-size: 13px; color: #b89a7c">Satıldı</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #8bc48a">1</div></div>
+<div style="background: #2b1a10; border-radius: 12px; padding: 14px"><div style="font-size: 13px; color: #b89a7c">Vazgeçti</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">1</div></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0 14px">
+<label style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #b89a7c">Ara<input class="y-in" type="search" placeholder="Ad, işletme, telefon ya da şehir"></label>
+<div role="group" aria-label="Duruma göre süz" style="display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-end">
+<button type="button" aria-pressed="true" style="min-height: 38px; padding: 0 12px; border: 1px solid #b5804f; border-radius: 999px; background: #b5804f; color: #1a110a; font: inherit; font-size: 13px; font-weight: 600">Tümü</button>
+<button type="button" aria-pressed="false" style="min-height: 38px; padding: 0 12px; border: 1px solid #5a3c27; border-radius: 999px; background: transparent; color: #d9c3ab; font: inherit; font-size: 13px; font-weight: 600">Yeni</button>
+<button type="button" aria-pressed="false" style="min-height: 38px; padding: 0 12px; border: 1px solid #5a3c27; border-radius: 999px; background: transparent; color: #d9c3ab; font: inherit; font-size: 13px; font-weight: 600">Arandı</button>
+<button type="button" aria-pressed="false" style="min-height: 38px; padding: 0 12px; border: 1px solid #5a3c27; border-radius: 999px; background: transparent; color: #d9c3ab; font: inherit; font-size: 13px; font-weight: 600">Sonuçlananlar</button>
+</div>
+</div>
+
+<div style="overflow-x: auto">
+<table class="y-t" style="width: 100%; min-width: 720px; font-size: 14px; text-align: left; border: 1px solid #3a2416; border-radius: 10px">
+<thead><tr>
+<th scope="col" style="width: 12%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Tarih</th>
+<th scope="col" style="width: 17%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Ad soyad</th>
+<th scope="col" style="width: 19%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">İşletme</th>
+<th scope="col" style="width: 12%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Şehir</th>
+<th scope="col" style="width: 16%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Telefon</th>
+<th scope="col" style="width: 8%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Tekn.</th>
+<th scope="col" style="width: 16%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Durum</th>
+</tr></thead>
+<tbody>
+<tr><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; background: #3a2416; color: #d9c3ab">24.12 11:42</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; background: #3a2416; font-weight: 600">Kemal Arı</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; background: #3a2416">Arı GSM</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; background: #3a2416">Bolu</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; background: #3a2416">0532 000 00 01</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; background: #3a2416">1</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; background: #3a2416"><span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1a110a; background: #e0b88d">Yeni</span></td></tr>
+<tr><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; color: #d9c3ab">24.12 09:15</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; font-weight: 600">Seda Yurt</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Yurt Bilgisayar</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Sakarya</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">0532 000 00 02</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">2–3</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10"><span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1a110a; background: #e0b88d">Yeni</span></td></tr>
+<tr><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; color: #d9c3ab">23.12 18:03</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; font-weight: 600">Mert Ekinci</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Ekinci Teknik</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Düzce</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">0532 000 00 03</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">4+</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10"><span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1a110a; background: #e0b88d">Yeni</span></td></tr>
+<tr><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; color: #d9c3ab">23.12 14:20</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; font-weight: 600">Gül Sarı</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Sarı Elektronik</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Zonguldak</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">0532 000 00 04</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">1</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10"><span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #8fb3d9; background: rgba(143,179,217,0.14)">Arandı</span></td></tr>
+<tr><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; color: #d9c3ab">22.12 16:48</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; font-weight: 600">Barış Tan</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Tan Telefon</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Kocaeli</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">0532 000 00 05</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">2–3</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10"><span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #8fb3d9; background: rgba(143,179,217,0.14)">Arandı</span></td></tr>
+<tr><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; color: #d9c3ab">21.12 10:05</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; font-weight: 600">Nur Aydemir</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Aydemir Bilişim</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Bolu</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">0532 000 00 06</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">2–3</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10"><span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #f3e6d6; background: #4a3020">Demo kuruldu</span></td></tr>
+<tr><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; color: #d9c3ab">19.12 13:30</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; font-weight: 600">Cem Kara</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Kara Servis</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Düzce</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">0532 000 00 07</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">4+</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10"><span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #8bc48a; background: rgba(139,196,138,0.14)">Satıldı</span></td></tr>
+<tr><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; color: #d9c3ab">18.12 12:00</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10; font-weight: 600">İpek Uçar</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Uçar Tamir</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">Sakarya</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">0532 000 00 08</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10">1</td><td style="padding: 11px 12px; border-bottom: 1px solid #2b1a10"><span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #b89a7c; background: rgba(184,154,124,0.12)">Vazgeçti</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<aside aria-label="Seçili talep" style="flex: 1 1 320px; min-width: 0; background: #2b1a10; border: 1px solid #4a3020; border-radius: 14px; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Kemal Arı</span><span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1a110a; background: #e0b88d">Yeni</span></div>
+<div style="font-size: 15px; color: #d9c3ab">Arı GSM · Bolu · 1 teknisyen</div>
+<div style="font-size: 13px; color: #b89a7c">Talep: 24.12.2026 11:42</div>
+<div style="display: flex; gap: 8px; margin-top: 14px">
+<a href="#talepler" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; background: #b5804f; color: #1a110a; text-decoration: none; font-weight: 700; font-size: 14px">Ara · 0532 000 00 01</a>
+<a href="#talepler" style="display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border: 1px solid #6e4a30; border-radius: 10px; color: #f3e6d6; text-decoration: none; font-weight: 600; font-size: 14px">WhatsApp</a>
+</div>
+<div style="margin-top: 16px; background: #1a110a; border-radius: 10px; padding: 12px; font-size: 14px"><div style="font-size: 12px; color: #b89a7c">Formdaki notu</div>Fiyat bilgisi ve teknisyen uygulamasını görmek istiyorum.</div>
+<h2 style="margin: 18px 0 8px; font-size: 14px; color: #b89a7c; font-weight: 600">Durumu değiştir</h2>
+<div role="group" aria-label="Talep durumu" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="true" style="min-height: 38px; padding: 0 12px; border: 1px solid #e0b88d; border-radius: 9px; background: #e0b88d; color: #1a110a; font: inherit; font-size: 13px; font-weight: 700">Yeni</button>
+<button type="button" aria-pressed="false" style="min-height: 38px; padding: 0 12px; border: 1px solid #5a3c27; border-radius: 9px; background: transparent; color: #d9c3ab; font: inherit; font-size: 13px; font-weight: 600">Arandı</button>
+<button type="button" aria-pressed="false" style="min-height: 38px; padding: 0 12px; border: 1px solid #5a3c27; border-radius: 9px; background: transparent; color: #d9c3ab; font: inherit; font-size: 13px; font-weight: 600">Demo kuruldu</button>
+<button type="button" aria-pressed="false" style="min-height: 38px; padding: 0 12px; border: 1px solid #5a3c27; border-radius: 9px; background: transparent; color: #d9c3ab; font: inherit; font-size: 13px; font-weight: 600">Satıldı</button>
+<button type="button" aria-pressed="false" style="min-height: 38px; padding: 0 12px; border: 1px solid #5a3c27; border-radius: 9px; background: transparent; color: #d9c3ab; font: inherit; font-size: 13px; font-weight: 600">Vazgeçti</button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; margin-top: 18px; font-size: 14px; color: #b89a7c">Not ekle<textarea class="y-in" rows="3" placeholder="Örn. yarın 14:00'te tekrar aranacak"></textarea></label>
+<button type="button" style="margin-top: 10px; width: 100%; min-height: 44px; border: 1px solid #6e4a30; border-radius: 10px; background: transparent; color: #f3e6d6; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Notu kaydet</button>
+<p style="margin: 14px 0 0; font-size: 13px; color: #b89a7c">Henüz not yok. Kim, ne zaman not eklediyse burada adıyla görünür.</p>
+</aside>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":790}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

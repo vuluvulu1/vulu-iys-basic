@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>vulu İYS · canlı demo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120b06}
+a{color:#e0b88d}a:hover{color:#f3e6d6}
+.d-btn{cursor:pointer}.d-btn:hover{filter:brightness(1.12)}.d-btn:disabled{opacity:.4;cursor:default;filter:none}
+.d-t{border-collapse:separate;border-spacing:0;overflow:clip}
+.d-t tbody tr:last-child td{border-bottom:0}
+.d-t td,.d-t th{white-space:nowrap}
+.d-satir:hover td{background:#2b1a10}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #f3e6d6; background: #120b06; line-height: 1.5; min-height: 1000px">
+
+<header style="background: #1a110a; border-bottom: 1px solid #3a2416">
+<div style="max-width: 1360px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a href="Main.dc.html" style="display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: #f3e6d6">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">vulu</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; color: #c99463">İYS</span>
+</a>
+<div style="flex: 1 1 auto; font-size: 15px; color: #d9c3ab">Canlı demo · <span style="color: #f3e6d6; font-weight: 600">Düzce Bilişim</span> (örnek servis)</div>
+<button type="button" class="d-btn" onClick="{{sifirla}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #6e4a30; border-radius: 10px; background: transparent; color: #f3e6d6; font: inherit; font-weight: 600; font-size: 14px">Baştan başlat</button>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #b5804f; border-radius: 10px; color: #1a110a; text-decoration: none; font-weight: 700; font-size: 14px">Demo talep et</a>
+</div>
+</header>
+
+<div style="max-width: 1360px; margin: 0 auto; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px">
+<p style="margin: 0; font-size: 15px; color: #d9c3ab; max-width: 680px">Bir kayda tıklayın, teslim edin, filtreleyin. Burada yaptıklarınız yalnızca sizin tarayıcınızda kalır; "Baştan başlat" her şeyi geri alır.</p>
+<div role="group" aria-label="Demo görünümü" style="display: flex; background: #2b1a10; border-radius: 12px; padding: 4px">
+<button type="button" class="d-btn" aria-pressed="{{masaustuBasili}}" onClick="{{masaustuSec}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: {{masaustuArka}}; color: {{masaustuYazi}}; font: inherit; font-weight: 700; font-size: 15px">Masaüstü programı</button>
+<button type="button" class="d-btn" aria-pressed="{{telefonBasili}}" onClick="{{telefonSec}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: {{telefonArka}}; color: {{telefonYazi}}; font: inherit; font-weight: 700; font-size: 15px">Teknisyen telefonu</button>
+</div>
+</div>
+
+<sc-if value="{{masaustu}}" hint-placeholder-val="{{ true }}">
+<div style="background: #2b1a10; border: 1px solid #4a3020; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.5)">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 16px; background: #1f140c; font-size: 13px; color: #b89a7c"><span>Düzce Bilişim · vulu İYS</span><span aria-hidden="true" style="letter-spacing: 12px">–□×</span></div>
+<div style="display: flex; flex-wrap: wrap">
+<nav aria-label="Program menüsü" style="flex: 1 1 160px; max-width: 170px; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #b89a7c">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #f3e6d6; padding: 0 10px 14px">Düzce Bilişim</div>
+<span style="padding: 9px 10px">Müşteriler</span>
+<span style="padding: 9px 10px; border-radius: 8px; background: #3a2416; color: #f3e6d6; font-weight: 600">Servis kayıtları</span>
+<span style="padding: 9px 10px">Stok</span>
+<span style="padding: 9px 10px">Personel</span>
+<span style="padding: 9px 10px">Raporlar</span>
+<span style="padding: 9px 10px; margin-top: 12px; font-size: 12px">Demoda yalnızca servis kayıtları açık.</span>
+</nav>
+<div style="flex: 999 1 640px; min-width: 0; background: #1a110a; padding: 20px 22px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">Servis kayıtları</h1>
+<button type="button" class="d-btn" onClick="{{yeniKayit}}" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: #b5804f; color: #1a110a; font: inherit; font-weight: 700; font-size: 14px">+ Yeni kayıt</button>
+</div>
+<div role="group" aria-label="Duruma göre süz" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0">
+<sc-for list="{{filtreler}}" as="f" hint-placeholder-count="5">
+<button type="button" class="d-btn" aria-pressed="{{f.basili}}" onClick="{{f.sec}}" style="min-height: 36px; padding: 0 12px; border: 1px solid {{f.kenar}}; border-radius: 999px; background: {{f.arka}}; color: {{f.yazi}}; font: inherit; font-size: 13px; font-weight: 600">{{f.etiket}} · {{f.adet}}</button>
+</sc-for>
+</div>
+<div style="overflow-x: auto">
+<table class="d-t" style="width: 100%; min-width: 680px; font-size: 14px; text-align: left; border: 1px solid #3a2416; border-radius: 10px">
+<thead><tr>
+<th scope="col" style="width: 18%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Kayıt no</th>
+<th scope="col" style="width: 18%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Müşteri</th>
+<th scope="col" style="width: 22%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Cihaz</th>
+<th scope="col" style="width: 14%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Teknisyen</th>
+<th scope="col" style="width: 16%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d">Durum</th>
+<th scope="col" style="width: 12%; padding: 10px 12px; color: #b89a7c; font-weight: 500; border-bottom: 1px solid #3a2416; background: #21160d; text-align: right">Tutar</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{satirlar}}" as="k" hint-placeholder-count="8">
+<tr class="d-satir">
+<td style="padding: 6px 8px; border-bottom: 1px solid #2b1a10; background: {{k.arka}}"><button type="button" class="d-btn" onClick="{{k.sec}}" style="min-height: 34px; padding: 0 6px; border: 0; background: transparent; color: #e0b88d; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{{k.no}}</button></td>
+<td style="padding: 10px 12px; border-bottom: 1px solid #2b1a10; background: {{k.arka}}">{{k.musteri}}</td>
+<td style="padding: 10px 12px; border-bottom: 1px solid #2b1a10; background: {{k.arka}}">{{k.cihaz}}</td>
+<td style="padding: 10px 12px; border-bottom: 1px solid #2b1a10; background: {{k.arka}}; color: #d9c3ab">{{k.teknisyenKisa}}</td>
+<td style="padding: 10px 12px; border-bottom: 1px solid #2b1a10; background: {{k.arka}}"><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: {{k.durumYazi}}; background: {{k.durumArka}}">{{k.durum}}</span></td>
+<td style="padding: 10px 12px; border-bottom: 1px solid #2b1a10; background: {{k.arka}}; text-align: right">{{k.tutar}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+
+<aside aria-label="Seçili kayıt" style="flex: 1 1 300px; min-width: 0; background: #2b1a10; border: 1px solid #4a3020; border-radius: 14px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">{{s.no}}</span>
+<span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: {{s.durumYazi}}; background: {{s.durumArka}}">{{s.durum}}</span>
+</div>
+<div style="margin-top: 6px; font-size: 15px">{{s.cihaz}} · <span style="color: #d9c3ab">{{s.musteri}}</span></div>
+<div style="font-size: 13px; color: #b89a7c">{{s.tel}} · Seri no {{s.seri}}</div>
+<dl style="margin: 16px 0 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 12px; font-size: 14px">
+<dt style="color: #b89a7c">Şikâyet</dt><dd style="margin: 0">{{s.sorun}}</dd>
+<dt style="color: #b89a7c">Yanında</dt><dd style="margin: 0">{{s.aksesuar}}</dd>
+<dt style="color: #b89a7c">Yapılan</dt><dd style="margin: 0">{{s.islemGoster}}</dd>
+<dt style="color: #b89a7c">Parçalar</dt><dd style="margin: 0">{{s.parcalar}}</dd>
+<dt style="color: #b89a7c">Teknisyen</dt><dd style="margin: 0">{{s.teknisyen}}</dd>
+<dt style="color: #b89a7c">Tutar</dt><dd style="margin: 0; font-weight: 600">{{s.tutar}} <span style="font-weight: 400; color: #b89a7c">· {{s.odeme}}</span></dd>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px">
+<button type="button" class="d-btn" onClick="{{whatsapp}}" style="min-height: 40px; padding: 0 12px; border: 1px solid #6e4a30; border-radius: 9px; background: transparent; color: #f3e6d6; font: inherit; font-size: 13px; font-weight: 600">WhatsApp ile bildir</button>
+<button type="button" class="d-btn" onClick="{{kabulFormu}}" style="min-height: 40px; padding: 0 12px; border: 1px solid #6e4a30; border-radius: 9px; background: transparent; color: #f3e6d6; font: inherit; font-size: 13px; font-weight: 600">Kabul formu</button>
+<button type="button" class="d-btn" onClick="{{teslimEt}}" disabled="{{teslimKapali}}" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: #b5804f; color: #1a110a; font: inherit; font-size: 13px; font-weight: 700">Teslim et</button>
+</div>
+<p role="status" style="margin: 10px 0 0; min-height: 20px; font-size: 13px; color: #e0b88d">{{bilgi}}</p>
+<h2 style="margin: 14px 0 8px; font-size: 14px; color: #b89a7c; font-weight: 600">İşlem geçmişi</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{s.gecmis}}" as="g" hint-placeholder-count="2">
+<li style="background: #1a110a; border-radius: 8px; padding: 8px 10px; font-size: 13px"><div style="color: #b89a7c">{{g.t}} · {{g.k}}</div><div>{{g.a}}</div></li>
+</sc-for>
+</ol>
+</aside>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{telefon}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center; padding: 12px 0 24px">
+<div style="width: 360px; max-width: 100%; box-sizing: border-box; background: #1a110a; border: 10px solid #3a2416; border-radius: 40px; padding: 22px 16px; min-height: 720px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 80px rgba(0,0,0,0.55)">
+<sc-if value="{{telListe}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 700; font-size: 17px">Merhaba Emre</span><span style="font-size: 13px; color: #b89a7c">Çıkış</span></div>
+<button type="button" class="d-btn" onClick="{{yeniKayit}}" style="min-height: 56px; border: 0; border-radius: 14px; background: #b5804f; color: #1a110a; font: inherit; font-size: 16px; font-weight: 700">+ YENİ KAYIT AÇ</button>
+<button type="button" class="d-btn" onClick="{{qrOkut}}" style="min-height: 52px; border: 1px solid #6e4a30; border-radius: 14px; background: transparent; color: #f3e6d6; font: inherit; font-size: 15px; font-weight: 700">QR OKUT</button>
+<p role="status" style="margin: 0; font-size: 13px; color: #e0b88d">{{bilgi}}</p>
+<div style="font-size: 13px; color: #b89a7c; margin-top: 4px">Açık kayıtlar</div>
+<sc-for list="{{telSatirlar}}" as="k" hint-placeholder-count="5">
+<button type="button" class="d-btn" onClick="{{k.telSec}}" style="text-align: left; border: 0; border-radius: 12px; background: #2b1a10; color: #f3e6d6; font: inherit; padding: 10px 12px; min-height: 56px">
+<span style="display: flex; justify-content: space-between; font-size: 12px"><span style="color: #b89a7c">{{k.no}}</span><span style="color: {{k.durumYazi}}; font-weight: 600">{{k.durum}}</span></span>
+<span style="display: block; font-size: 15px; font-weight: 600">{{k.cihaz}}</span>
+<span style="display: block; font-size: 13px; color: #d9c3ab">{{k.musteri}}</span>
+</button>
+</sc-for>
+</sc-if>
+<sc-if value="{{telDetay}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="d-btn" onClick="{{telGeri}}" style="align-self: flex-start; min-height: 40px; padding: 0 10px; border: 0; background: transparent; color: #e0b88d; font: inherit; font-size: 14px; font-weight: 600">← Kayıtlar</button>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">{{s.no}}</span><span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: {{s.durumYazi}}; background: {{s.durumArka}}">{{s.durum}}</span></div>
+<div style="font-size: 15px">{{s.cihaz}} · {{s.musteri}}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button type="button" class="d-btn" onClick="{{ara}}" style="min-height: 44px; border: 1px solid #6e4a30; border-radius: 10px; background: transparent; color: #f3e6d6; font: inherit; font-size: 13px; font-weight: 600">Ara</button>
+<button type="button" class="d-btn" onClick="{{whatsapp}}" style="min-height: 44px; border: 1px solid #6e4a30; border-radius: 10px; background: transparent; color: #f3e6d6; font: inherit; font-size: 13px; font-weight: 600">WhatsApp</button>
+<button type="button" class="d-btn" onClick="{{kabulFormu}}" style="min-height: 44px; border: 1px solid #6e4a30; border-radius: 10px; background: transparent; color: #f3e6d6; font: inherit; font-size: 13px; font-weight: 600">Form</button>
+</div>
+<div style="background: #2b1a10; border-radius: 12px; padding: 12px; font-size: 14px"><div style="color: #b89a7c; font-size: 12px">Şikâyet</div>{{s.sorun}}<div style="color: #b89a7c; font-size: 12px; margin-top: 8px">Parçalar</div>{{s.parcalar}}<div style="color: #b89a7c; font-size: 12px; margin-top: 8px">Tutar</div>{{s.tutar}}</div>
+<p role="status" style="margin: 0; min-height: 20px; font-size: 13px; color: #e0b88d">{{bilgi}}</p>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" class="d-btn" onClick="{{raporEkle}}" style="min-height: 52px; border: 1px solid #6e4a30; border-radius: 12px; background: transparent; color: #f3e6d6; font: inherit; font-size: 14px; font-weight: 700">Rapor ekle</button>
+<button type="button" class="d-btn" onClick="{{parcaEkle}}" style="min-height: 52px; border: 1px solid #6e4a30; border-radius: 12px; background: transparent; color: #f3e6d6; font: inherit; font-size: 14px; font-weight: 700">Parça ekle</button>
+<button type="button" class="d-btn" onClick="{{teslimEt}}" disabled="{{teslimKapali}}" style="grid-column: 1 / -1; min-height: 56px; border: 0; border-radius: 12px; background: #b5804f; color: #1a110a; font: inherit; font-size: 16px; font-weight: 700">Teslim et</button>
+</div>
+</sc-if>
+</div>
+<div style="flex: 0 1 380px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.15">Teknisyen tezgâhtan ayrılmaz.</h2>
+<p style="margin: 14px 0 0; color: #d9c3ab; font-size: 16px">Kaydı telefondan açar, fotoğraf çeker, rapor ve parça ekler, müşteriye ekranda imza attırıp teslim eder. Telefonda yapılan her şey ofisteki programda anında görünür.</p>
+<p style="margin: 14px 0 0; color: #b89a7c; font-size: 14px">Burada bir kaydı teslim edip "Masaüstü programı"na geçin: değişiklik orada da görünür.</p>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+var DEMO_KAYITLARI = [
+  { id: "40", no: "SK-2026-00040", musteri: "Emine Kurt", tel: "0555 201 11 12", cihaz: "iPhone 11", seri: "356789109988776", sorun: "Ekran kırık.", aksesuar: "Kılıf, şarj kablosu", islem: "", teknisyen: "Emre Yılmaz", durum: "Devam ediyor", parcalar: "iPhone 11 Ekran (Orijinal)", tutar: 3750, odendi: false,
+    gecmis: [{ t: "23.12.2026 10:12", k: "emre", a: "Kayıt açıldı, 2 fotoğraf eklendi." }, { t: "23.12.2026 15:40", k: "emre", a: "Parça eklendi: iPhone 11 Ekran (Orijinal)." }] },
+  { id: "39", no: "SK-2026-00039", musteri: "Ali Kılıç", tel: "0555 201 11 09", cihaz: "Lenovo ThinkPad E14", seri: "PF2ABC34", sorun: "Klavyeye çay döküldü, bazı tuşlar basmıyor.", aksesuar: "Adaptör", islem: "Klavye değiştirildi, anakart temizlendi.", teknisyen: "Selin Aydın", durum: "Tamamlandı", parcalar: "Lenovo Laptop Klavyesi", tutar: 1300, odendi: false,
+    gecmis: [{ t: "22.12.2026 09:30", k: "selin", a: "Kayıt açıldı." }, { t: "23.12.2026 17:05", k: "selin", a: "Durum: Tamamlandı. 1 fotoğraf eklendi." }] },
+  { id: "38", no: "SK-2026-00038", musteri: "Elif Yıldırım", tel: "0555 201 11 08", cihaz: "Samsung Galaxy S21", seri: "R5CR20ABC12", sorun: "Kamera bulanık çekiyor.", aksesuar: "Yok", islem: "", teknisyen: "Atanmadı", durum: "Beklemede", parcalar: "Yok", tutar: 0, odendi: false,
+    gecmis: [{ t: "24.12.2026 09:05", k: "admin", a: "Ön kamera mı arka kamera mı olduğu müşteriye soruldu." }] },
+  { id: "37", no: "SK-2026-00037", musteri: "Hüseyin Aksoy", tel: "0555 201 11 07", cihaz: "Casper Excalibur G770", seri: "G770-2203-1188", sorun: "Oyun açarken mavi ekran veriyor.", aksesuar: "Adaptör", islem: "", teknisyen: "Burak Kaya", durum: "Devam ediyor", parcalar: "Yok", tutar: 0, odendi: false,
+    gecmis: [{ t: "23.12.2026 11:20", k: "burak", a: "Bellek testi yapılıyor." }] },
+  { id: "36", no: "SK-2026-00036", musteri: "Zeynep Doğan", tel: "0555 201 11 06", cihaz: "Redmi Note 12", seri: "86542301239876", sorun: "Düştü, ekranda çizgiler var.", aksesuar: "Kılıf", islem: "", teknisyen: "Emre Yılmaz", durum: "Devam ediyor", parcalar: "Redmi Note 12 Ekran", tutar: 1950, odendi: false,
+    gecmis: [{ t: "22.12.2026 14:00", k: "emre", a: "Parça geldi, montaj yapılıyor." }] },
+  { id: "35", no: "SK-2026-00035", musteri: "Mustafa Koç", tel: "0555 201 11 05", cihaz: "iPhone 13", seri: "353912110987654", sorun: "Batarya çabuk bitiyor, pil sağlığı %72.", aksesuar: "Yok", islem: "Batarya değiştirildi.", teknisyen: "Selin Aydın", durum: "Teslim edildi", parcalar: "iPhone 13 Batarya", tutar: 1850, odendi: false,
+    gecmis: [{ t: "20.12.2026 16:45", k: "selin", a: "Teslim edildi. Ödeme ay sonunda yapılacak." }] },
+  { id: "34", no: "SK-2026-00034", musteri: "Fatma Arslan", tel: "0555 201 11 04", cihaz: "HP Pavilion 15", seri: "5CD1234XYZ", sorun: "Açılıyor ama çok yavaş çalışıyor.", aksesuar: "Adaptör, çanta", islem: "SSD takıldı, RAM yükseltildi, Windows kuruldu.", teknisyen: "Burak Kaya", durum: "Teslim edildi", parcalar: "SSD 500 GB, 8 GB DDR4 RAM", tutar: 3800, odendi: true,
+    gecmis: [{ t: "19.12.2026 12:10", k: "burak", a: "Teslim edildi, ödeme alındı." }] },
+  { id: "33", no: "SK-2026-00033", musteri: "Mehmet Öztürk", tel: "0555 201 11 03", cihaz: "Samsung Galaxy A54", seri: "R58T30XK2LM", sorun: "Şarj olmuyor.", aksesuar: "Yok", islem: "Şarj soketi değiştirildi.", teknisyen: "Emre Yılmaz", durum: "Tamamlandı", parcalar: "Samsung Şarj Soketi (Type-C)", tutar: 530, odendi: false,
+    gecmis: [{ t: "23.12.2026 10:00", k: "emre", a: "Müşteri cuma günü gelip alacak." }] },
+  { id: "32", no: "SK-2026-00032", musteri: "Ayşe Kaplan", tel: "0555 201 11 02", cihaz: "Lenovo IdeaPad 3", seri: "PF3K8Z21", sorun: "Çok ısınıyor, kendi kendine kapanıyor.", aksesuar: "Adaptör", islem: "Fan temizlendi, termal macun yenilendi.", teknisyen: "Burak Kaya", durum: "Teslim edildi", parcalar: "Arctic MX-4 Termal Macun", tutar: 820, odendi: true,
+    gecmis: [{ t: "18.12.2026 15:30", k: "burak", a: "Teslim edildi, ödeme alındı." }] },
+  { id: "31", no: "SK-2026-00031", musteri: "Ahmet Şahin", tel: "0555 201 11 01", cihaz: "iPhone 11", seri: "356789104455221", sorun: "Ekran kırık, dokunmatik çalışmıyor.", aksesuar: "Kılıf", islem: "Ekran değiştirildi, Face ID test edildi.", teknisyen: "Emre Yılmaz", durum: "Teslim edildi", parcalar: "iPhone 11 Ekran (Orijinal)", tutar: 3750, odendi: true,
+    gecmis: [{ t: "17.12.2026 13:15", k: "emre", a: "Teslim edildi, ödeme alındı." }] }
+];
+
+var DURUM_RENK = {
+  "Beklemede": { yazi: "#f3e6d6", arka: "#4a3020" },
+  "Devam ediyor": { yazi: "#8fb3d9", arka: "rgba(143,179,217,0.14)" },
+  "Tamamlandı": { yazi: "#8bc48a", arka: "rgba(139,196,138,0.14)" },
+  "Teslim edildi": { yazi: "#c4a888", arka: "rgba(196,168,136,0.12)" }
+};
+
+function kopyala() { return JSON.parse(JSON.stringify(DEMO_KAYITLARI)); }
+function tl(n) { return n.toLocaleString("tr-TR") + " ₺"; }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { kayitlar: kopyala(), filtre: "Tümü", secili: "40", gorunum: "masaustu", telDetay: false, bilgi: "" };
+  }
+
+  secilen() {
+    var self = this;
+    return this.state.kayitlar.find(function (k) { return k.id === self.state.secili; }) || this.state.kayitlar[0];
+  }
+
+  sec(id) { this.setState({ secili: id, bilgi: "" }); }
+
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var kayitlar = st.kayitlar;
+
+    var etiketler = ["Tümü", "Beklemede", "Devam ediyor", "Tamamlandı", "Teslim edildi"];
+    var filtreler = etiketler.map(function (e) {
+      var adet = e === "Tümü" ? kayitlar.length : kayitlar.filter(function (k) { return k.durum === e; }).length;
+      var secik = st.filtre === e;
+      return { etiket: e, adet: adet, basili: secik ? "true" : "false", arka: secik ? "#b5804f" : "transparent", yazi: secik ? "#1a110a" : "#d9c3ab", kenar: secik ? "#b5804f" : "#5a3c27",
+        sec: function () { self.setState({ filtre: e }); } };
+    });
+
+    function satir(k) {
+      var renk = DURUM_RENK[k.durum];
+      return { no: k.no, musteri: k.musteri, cihaz: k.cihaz, durum: k.durum, tutar: tl(k.tutar), teknisyenKisa: k.teknisyen.split(" ")[0],
+        durumYazi: renk.yazi, durumArka: renk.arka, arka: k.id === st.secili ? "#3a2416" : "transparent",
+        sec: function () { self.sec(k.id); },
+        telSec: function () { self.setState({ secili: k.id, telDetay: true, bilgi: "" }); } };
+    }
+
+    var gorunen = kayitlar.filter(function (k) { return st.filtre === "Tümü" || k.durum === st.filtre; });
+    var acik = kayitlar.filter(function (k) { return k.durum !== "Teslim edildi"; });
+
+    var k = this.secilen();
+    var r = DURUM_RENK[k.durum];
+    var s = { no: k.no, musteri: k.musteri, tel: k.tel, cihaz: k.cihaz, seri: k.seri, sorun: k.sorun, aksesuar: k.aksesuar,
+      islemGoster: k.islem || "Henüz girilmedi", parcalar: k.parcalar, teknisyen: k.teknisyen, durum: k.durum,
+      durumYazi: r.yazi, durumArka: r.arka, tutar: tl(k.tutar), odeme: k.odendi ? "ödendi" : "ödenmedi", gecmis: k.gecmis.slice().reverse() };
+
+    function bilgi(metin) { return function () { self.setState({ bilgi: metin }); }; }
+    var masaustu = st.gorunum === "masaustu";
+
+    return {
+      masaustu: masaustu, telefon: !masaustu,
+      masaustuBasili: masaustu ? "true" : "false", telefonBasili: masaustu ? "false" : "true",
+      masaustuArka: masaustu ? "#b5804f" : "transparent", masaustuYazi: masaustu ? "#1a110a" : "#d9c3ab",
+      telefonArka: masaustu ? "transparent" : "#b5804f", telefonYazi: masaustu ? "#d9c3ab" : "#1a110a",
+      masaustuSec: function () { self.setState({ gorunum: "masaustu", bilgi: "" }); },
+      telefonSec: function () { self.setState({ gorunum: "telefon", bilgi: "" }); },
+      filtreler: filtreler,
+      satirlar: gorunen.map(satir),
+      telSatirlar: acik.map(satir),
+      telListe: !st.telDetay, telDetay: st.telDetay,
+      telGeri: function () { self.setState({ telDetay: false, bilgi: "" }); },
+      s: s,
+      bilgi: st.bilgi,
+      teslimKapali: k.durum === "Teslim edildi",
+      teslimEt: function () {
+        var yeni = st.kayitlar.map(function (x) {
+          if (x.id !== k.id) return x;
+          var g = x.gecmis.concat([{ t: "Şimdi", k: masaustu ? "selin" : "emre", a: "Teslim edildi. Müşteri ekrana imza attı." }]);
+          return Object.assign({}, x, { durum: "Teslim edildi", odendi: true, gecmis: g });
+        });
+        self.setState({ kayitlar: yeni, bilgi: "Kayıt teslim edildi; geçmişe yazıldı." });
+      },
+      whatsapp: bilgi("Gerçek programda WhatsApp, kaydın durumuna uygun mesajla açılır."),
+      kabulFormu: bilgi("Gerçek programda QR kodlu kabul formu PDF olarak açılır."),
+      ara: bilgi("Gerçek uygulamada müşteri tek dokunuşla aranır."),
+      raporEkle: bilgi("Gerçek uygulamada açıklama, yeni durum ve fotoğraflar tek raporda kaydedilir."),
+      parcaEkle: bilgi("Gerçek uygulamada stoktan parça seçilir ve stoktan düşer."),
+      yeniKayit: bilgi("Yeni kayıt formu tam sürümde; demoda mevcut kayıtlarla deneyin."),
+      qrOkut: bilgi("Telefonda kabul formundaki QR okutulunca kayıt açılır."),
+      sifirla: function () { self.setState({ kayitlar: kopyala(), filtre: "Tümü", secili: "40", telDetay: false, bilgi: "" }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
