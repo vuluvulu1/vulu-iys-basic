@@ -31,15 +31,32 @@ public static class Veritabani
         long calisanSayisi = await Calisanlar.CountDocumentsAsync(_ => true);
         if (calisanSayisi == 0)
         {
+            var (kullaniciAdi, sifre) = IlkCalisanBilgileri(ayarlar["IlkCalisan:KullaniciAdi"], ayarlar["IlkCalisan:Sifre"]);
             var ilk = new Calisan
             {
                 Id = YeniId(),
-                KullaniciAdi = CalisanDogrulama.KullaniciAdiniDuzenle(ayarlar["IlkCalisan:KullaniciAdi"] ?? "vulu"),
-                SifreHash = BCrypt.Net.BCrypt.HashPassword(ayarlar["IlkCalisan:Sifre"] ?? "vulu1234"),
+                KullaniciAdi = kullaniciAdi,
+                SifreHash = BCrypt.Net.BCrypt.HashPassword(sifre),
                 AdSoyad = "vulu",
             };
             await Calisanlar.InsertOneAsync(ilk);
+            if (sifre == OrnekSifre)
+            {
+                Console.WriteLine("UYARI: İlk çalışan hesabı örnek şifreyle açıldı (IlkCalisan__Sifre verilmedi). Girip hemen şifreyi değiştirin.");
+            }
         }
+    }
+
+    private const string OrnekKullaniciAdi = "vulu";
+    private const string OrnekSifre = "vulu1234";
+
+    // Ayar hiç yoksa ya da boş bırakılmışsa örnek hesap açılır; kullanıcı adı ya da şifresi boş bir hesap asla açılmaz.
+    public static (string KullaniciAdi, string Sifre) IlkCalisanBilgileri(string? kullaniciAdi, string? sifre)
+    {
+        string ad = CalisanDogrulama.KullaniciAdiniDuzenle(kullaniciAdi);
+        return (
+            ad == "" ? OrnekKullaniciAdi : ad,
+            string.IsNullOrWhiteSpace(sifre) ? OrnekSifre : sifre);
     }
 
     public static string YeniId()

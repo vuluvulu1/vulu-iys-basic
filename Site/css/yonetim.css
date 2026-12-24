@@ -8,7 +8,7 @@
 .y-bosluk { flex: 1 1 auto; }
 .y-giris-yapan { font-size: 14px; color: var(--soluk); }
 .y-giris-yapan strong { color: var(--yazi); font-weight: 600; }
-.y-kucuk-dugme { min-height: 40px; padding: 0 14px; font-size: 14px; border-radius: 9px; }
+.y-kucuk-dugme { min-height: 44px; padding: 0 14px; font-size: 14px; border-radius: 9px; }
 
 .y-govde { display: flex; flex-wrap: wrap; }
 .y-menu {
@@ -118,14 +118,14 @@
   white-space: nowrap;
 }
 .y-tablo th abbr { text-decoration: none; }
-.y-tablo td { padding: 8px 12px; border-bottom: 1px solid var(--yuzey); white-space: nowrap; }
+.y-tablo td { padding: 4px 12px; border-bottom: 1px solid var(--yuzey); white-space: nowrap; }
 .y-tablo tbody tr:last-child td { border-bottom: 0; }
 .talep-tablosu tbody tr[data-id] { cursor: pointer; }
 .talep-tablosu tbody tr[data-id]:hover td { background: var(--arka-2); }
 .talep-tablosu tbody tr.secili td { background: var(--kutu); }
 .y-soluk-hucre { color: var(--soluk); }
 .y-satir-dugmesi {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;

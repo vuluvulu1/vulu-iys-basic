@@ -200,7 +200,7 @@ içindeki `IlkCalisan`). `yonetim.html`'de bu hesapla girip hemen **Şifre deği
 ### Testler
 
 ```bash
-dotnet test SiteApi.Tests                      # API kuralları ve uç noktalar (yerel MongoDB gerekir)
+dotnet test SiteApi.Tests                      # sunucunun kuralları (veritabanı gerekmez)
 node --test "Site.Tests/*.test.js"             # sitenin ve demonun kuralları
 node --test "Site.Tests/tarayici/*.test.js"    # tarayıcıda sayfalar (Playwright ve Chromium gerekir)
 ```
@@ -215,8 +215,8 @@ gerekmez.
 2. Render şu değerleri ister:
    - `Mongo__BaglantiDizesi`: Atlas bağlantı dizesi (işletmelerin kümesi kullanılabilir; veritabanı adı
      `vulu_site` olarak ayrıdır).
-   - `IlkCalisan__KullaniciAdi`, `IlkCalisan__Sifre`: ilk vulu çalışanı hesabı. Boş bırakılmamalı; yoksa
-     `appsettings.json`'daki örnek şifre kullanılır.
+   - `IlkCalisan__KullaniciAdi`, `IlkCalisan__Sifre`: ilk vulu çalışanı hesabı. Boş bırakılırsa örnek hesap
+     (`vulu` / `vulu1234`) açılır ve sunucu günlüğüne bir uyarı yazılır; o durumda girip hemen şifreyi değiştirin.
    - `Site__Adres`: statik sitenin adresi, örn. `https://vulu-site.onrender.com` (alan adı bağlanırsa o da
      virgülle eklenir). API yalnızca bu adreslerden gelen tarayıcı isteklerine izin verir.
 3. `Site/js/ayarlar.js` içindeki `apiAdresi`, `vulu-site-api`'nin Render adresine eşit olmalıdır (şu an

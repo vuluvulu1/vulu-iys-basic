@@ -362,3 +362,17 @@ test("390 genişlikte sayfa yatay kaymaz", async () => {
   assert.ok(await sayfa.evaluate(() => document.documentElement.scrollWidth <= 390));
   await sayfa.close();
 });
+
+test("bütün düğme ve bağlantılar en az 44 px yüksekliğinde", async () => {
+  const { sayfa } = await sayfaAc();
+  const kucukler = () => sayfa.evaluate(() =>
+    [...document.querySelectorAll("#yonetim button, #yonetim a")]
+      .filter((e) => e.offsetParent !== null && e.getBoundingClientRect().height < 44)
+      .map((e) => e.textContent.trim() + " (" + Math.round(e.getBoundingClientRect().height) + " px)"));
+  await girisYap(sayfa);
+  const talepler = await kucukler();
+  await sayfa.getByRole("button", { name: "Çalışanlar" }).click();
+  await sayfa.locator("table.calisan-tablosu tbody tr").filter({ hasText: "Ayşe Kılıç" }).waitFor();
+  assert.deepStrictEqual([...talepler, ...(await kucukler())], []);
+  await sayfa.close();
+});
