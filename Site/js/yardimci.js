@@ -42,9 +42,24 @@ function whatsappNumarasi(telefon) {
   return r;
 }
 
+// Telefonun ülke ve şehir öneki olmayan kısmı: "+90 555 201 11 01" ve "0555 201 11 01" → "5552011101".
+// Aramada aynı numaranın farklı yazılışları birbirini bulsun diye kullanılır.
+function telefonCekirdegi(telefon) {
+  let r = rakamlar(telefon);
+  if (r.length === 12 && r.startsWith("90")) r = r.slice(2);
+  if (r.startsWith("0")) r = r.slice(1);
+  return r;
+}
+
 // Türkçe kurallarıyla küçük harf: "İ" → "i", "I" → "ı"
 function trKucuk(metin) {
   return String(metin || "").toLocaleLowerCase("tr");
 }
 
-if (typeof module !== "undefined") module.exports = { kacis, para, tarihSaat, rakamlar, whatsappNumarasi, trKucuk };
+// Aramada kullanılan biçim: Türkçe küçük harf ve "ı" yerine "i".
+// Türkçe klavyede büyük harfle yazılan "IPHONE" küçültülünce "ıphone" olur; yine de "iPhone"u bulsun.
+function aramaMetni(metin) {
+  return trKucuk(metin).replace(/ı/g, "i");
+}
+
+if (typeof module !== "undefined") module.exports = { kacis, para, tarihSaat, rakamlar, telefonCekirdegi, whatsappNumarasi, trKucuk, aramaMetni };

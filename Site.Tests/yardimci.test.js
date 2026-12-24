@@ -38,3 +38,17 @@ test("trKucuk: Türkçe büyük harfler", () => {
   assert.strictEqual(y.trKucuk("İPHONE ŞAHİN"), "iphone şahin");
   assert.strictEqual(y.trKucuk("IŞIK"), "ışık");
 });
+
+test("telefonCekirdegi: 90 ve 0 öneki atılır", () => {
+  assert.strictEqual(y.telefonCekirdegi("+90 555 201 11 01"), "5552011101");
+  assert.strictEqual(y.telefonCekirdegi("0555 201 11 01"), "5552011101");
+  assert.strictEqual(y.telefonCekirdegi("(0555) 201-11-01"), "5552011101");
+  assert.strictEqual(y.telefonCekirdegi("555 201"), "555201");
+});
+
+test("aramaMetni: Türkçe küçük harf, ı ile i aynı sayılır", () => {
+  assert.strictEqual(y.aramaMetni("IPHONE"), "iphone");
+  assert.strictEqual(y.aramaMetni("İPHONE"), "iphone");
+  assert.strictEqual(y.aramaMetni("ıphone"), "iphone");
+  assert.strictEqual(y.aramaMetni("ŞAHİN"), "şahin");
+});
