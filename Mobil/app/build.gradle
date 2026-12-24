@@ -2,6 +2,14 @@ plugins {
     id 'com.android.application'
 }
 
+// Release (mağaza / gerçek kurulum) derlemesi için imza bilgileri Mobil/keystore.properties dosyasından okunur.
+// Bu dosya ve anahtar dosyası repoya girmez (.gitignore). Nasıl oluşturulacağı README'de "Release APK" başlığında.
+def imzaDosyasi = rootProject.file('keystore.properties')
+def imza = new Properties()
+if (imzaDosyasi.exists()) {
+    imzaDosyasi.withInputStream { imza.load(it) }
+}
+
 android {
     namespace 'com.vulu.iysmobil'
     compileSdk 36
@@ -14,6 +22,17 @@ android {
         versionName '1.0'
     }
 
+    signingConfigs {
+        release {
+            if (imzaDosyasi.exists()) {
+                storeFile rootProject.file(imza['storeFile'])
+                storePassword imza['storePassword']
+                keyAlias imza['keyAlias']
+                keyPassword imza['keyPassword']
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // Geliştirirken bilgisayardaki API'ye (http://10.0.2.2:5050) şifresiz HTTP ile bağlanılır.
@@ -23,6 +42,10 @@ android {
             // Gerçek kullanımda API Render'da çalışır ve yalnızca HTTPS kullanılır.
             manifestPlaceholders = [sifresizBaglanti: 'false']
             minifyEnabled false
+            // keystore.properties yoksa release APK imzasız çıkar (telefona kurulamaz); debug derleme etkilenmez.
+            if (imzaDosyasi.exists()) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 

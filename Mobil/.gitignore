@@ -13,3 +13,4 @@ captures/
 # İmza anahtarları (asla repoya girmemeli)
 *.jks
 *.keystore
+keystore.properties

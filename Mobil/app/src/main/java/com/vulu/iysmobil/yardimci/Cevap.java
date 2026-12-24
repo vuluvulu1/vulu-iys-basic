@@ -6,6 +6,15 @@ import android.widget.Toast;
 
 import com.vulu.iysmobil.ekran.GirisActivity;
 
+import com.google.gson.JsonParseException;
+
+import java.io.IOException;
+import java.net.ConnectException;
+import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
+
+import javax.net.ssl.SSLException;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -53,13 +62,14 @@ public abstract class Cevap<T> implements Callback<T> {
         String mesaj = "";
         try {
             if (cevap.errorBody() != null) {
-                mesaj = cevap.errorBody().string();
+                mesaj = cevap.errorBody().string().trim();
             }
         } catch (Exception e) {
             mesaj = "";
         }
-        if (mesaj.isEmpty() || mesaj.startsWith("{")) {
-            mesaj = "İşlem yapılamadı (" + cevap.code() + ").";
+        // JSON ya da HTML (örneğin Render'ın "uyanıyor" sayfası) kullanıcıya gösterilmez; yerine durum koduna göre mesaj yazılır.
+        if (mesaj.isEmpty() || mesaj.startsWith("{") || mesaj.startsWith("<") || mesaj.length() > 300) {
+            mesaj = durumMesaji(cevap.code());
         }
         Yardimci.uyar(ekran, mesaj);
         basarisiz();
@@ -70,7 +80,52 @@ public abstract class Cevap<T> implements Callback<T> {
         if (ekran.isFinishing() || ekran.isDestroyed()) {
             return;
         }
-        Yardimci.uyar(ekran, "Sunucuya bağlanılamadı. İnternet bağlantısını kontrol edin.\n(" + Oturum.sunucuAdresi() + ")");
+        Yardimci.uyar(ekran, baglantiMesaji(hata));
         basarisiz();
+    }
+
+    // API kendi mesajını göndermediyse durum koduna göre anlaşılır bir açıklama.
+    static String durumMesaji(int kod) {
+        switch (kod) {
+            case 403:
+                return "Bu işlem için yetkiniz yok.";
+            case 404:
+                return "Aranan kayıt bulunamadı. Silinmiş olabilir.";
+            case 413:
+                return "Gönderilen dosya çok büyük.";
+            case 502:
+            case 503:
+            case 504:
+                // Render'ın ücretsiz planında sunucu uykudan uyanırken bu kodlar dönebilir.
+                return "Sunucu şu an hazır değil (uykudan uyanıyor olabilir). Bir dakika sonra tekrar deneyin.";
+            default:
+                if (kod >= 500) {
+                    return "Sunucuda bir hata oluştu (" + kod + "). Tekrar deneyin; düzelmezse yöneticiye haber verin.";
+                }
+                return "İşlem yapılamadı (" + kod + ").";
+        }
+    }
+
+    // Sunucuya hiç ulaşılamadığında ya da cevap okunamadığında hatanın türüne göre mesaj.
+    static String baglantiMesaji(Throwable hata) {
+        if (hata instanceof SocketTimeoutException) {
+            return "Sunucu zamanında cevap vermedi. Sunucu uykudan uyanıyor olabilir; biraz sonra tekrar deneyin.";
+        }
+        if (hata instanceof UnknownHostException) {
+            return "İnternet bağlantısı yok ya da sunucu adresi yanlış.\n(" + Oturum.sunucuAdresi() + ")";
+        }
+        if (hata instanceof ConnectException) {
+            return "Sunucuya bağlanılamadı. Sunucu kapalı olabilir.\n(" + Oturum.sunucuAdresi() + ")";
+        }
+        if (hata instanceof SSLException) {
+            return "Güvenli bağlantı kurulamadı. Telefonun tarih ve saatini kontrol edin.";
+        }
+        if (hata instanceof JsonParseException || hata instanceof IllegalStateException) {
+            return "Sunucudan beklenmeyen bir cevap geldi. Sunucu adresi doğru mu?\n(" + Oturum.sunucuAdresi() + ")";
+        }
+        if (hata instanceof IOException) {
+            return "Bağlantı koptu. İnternet bağlantısını kontrol edip tekrar deneyin.";
+        }
+        return "Beklenmeyen bir hata oluştu: " + hata.getMessage();
     }
 }

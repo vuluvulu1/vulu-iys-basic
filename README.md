@@ -82,6 +82,32 @@ dotnet run --project Api --launch-profile mobil
 Sonra giriş ekranının altındaki "Sunucu" yazısına dokunup emülatörde `http://10.0.2.2:5050/`, gerçek telefonda
 bilgisayarın ağdaki adresini (örn. `http://192.168.1.20:5050/`) yazın. Şifresiz HTTP yalnızca debug derlemede açıktır.
 
+Render'ın ücretsiz planında sunucu bir süre kullanılmayınca uyur. Giriş ekranı açılınca sunucu uyandırılır ve
+altında durumu yazar ("Sunucu uyanıyor…", "Sunucu hazır"); ilk bağlantı bir dakika kadar sürebilir.
+
+### Release APK (gerçek kurulum için imzalı)
+
+Debug APK telefona kurulabilir ama Android'in ortak test anahtarıyla imzalıdır. İşletmede kullanılacak sürüm
+kendi anahtarınızla imzalanır. Anahtar bir kere oluşturulur ve **kaybedilmemelidir**: aynı uygulamanın
+güncellemeleri yalnızca aynı anahtarla kurulabilir. Anahtar ve şifreleri repoya girmez (`Mobil/.gitignore`).
+
+```bash
+cd Mobil
+keytool -genkeypair -v -keystore vulu-iys.jks -keyalg RSA -keysize 2048 -validity 10000 -alias vulu
+```
+
+Aynı klasörde `keystore.properties` dosyası oluşturun:
+
+```properties
+storeFile=vulu-iys.jks
+storePassword=anahtar-deposu-sifresi
+keyAlias=vulu
+keyPassword=anahtar-sifresi
+```
+
+Sonra `./gradlew assembleRelease` ile imzalı APK `app/build/outputs/apk/release/app-release.apk` olarak çıkar.
+`keystore.properties` yoksa release APK imzasız çıkar; debug derleme her zaman çalışır.
+
 ## Güvenlik: neden her şey API'den geçiyor
 
 Masaüstü ve mobil uygulama veritabanını hiç bilmez; MongoDB bağlantı dizesi yalnızca API'de (Render'da ortam

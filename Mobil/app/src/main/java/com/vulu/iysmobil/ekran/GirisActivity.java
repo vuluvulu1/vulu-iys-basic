@@ -2,6 +2,8 @@ package com.vulu.iysmobil.ekran;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.InputType;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
@@ -9,6 +11,7 @@ import android.widget.TextView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
 import com.vulu.iysmobil.R;
@@ -22,13 +25,23 @@ import com.vulu.iysmobil.yardimci.Oturum;
 import com.vulu.iysmobil.yardimci.Yardimci;
 
 // Uygulamanın ilk ekranı. Masaüstü programdaki kullanıcı adı ve şifreyle giriş yapılır.
+// Ekran açılır açılmaz sunucuya küçük bir istek gider: Render'daki sunucu uyuyorsa teknisyen kullanıcı adını
+// yazarken uyanmaya başlar ve ekranda ne olduğu yazar.
 public class GirisActivity extends AppCompatActivity {
+
+    // Bir istek bu kadar sürede cevap vermezse sunucunun uykudan uyandığı varsayılır.
+    private static final long UYANMA_BEKLEMESI = 4000; // 4 saniye
 
     private EditText edtKullaniciAdi;
     private EditText edtSifre;
     private MaterialButton btnGiris;
     private TextView txtIsletme;
     private TextView txtSunucu;
+    private TextView txtDurum;
+
+    private final Handler zamanlayici = new Handler(Looper.getMainLooper());
+    private Runnable uyaniyorYazisi;
+    private Runnable girisUyaniyorYazisi;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +61,7 @@ public class GirisActivity extends AppCompatActivity {
         btnGiris = findViewById(R.id.btnGiris);
         txtIsletme = findViewById(R.id.txtIsletme);
         txtSunucu = findViewById(R.id.txtSunucu);
+        txtDurum = findViewById(R.id.txtDurum);
 
         btnGiris.setOnClickListener(v -> girisYap());
         edtSifre.setOnEditorActionListener((v, eylem, olay) -> {
@@ -58,6 +72,7 @@ public class GirisActivity extends AppCompatActivity {
             return false;
         });
         txtSunucu.setOnClickListener(v -> sunucuAdresiniSor());
+        txtDurum.setOnClickListener(v -> isletmeAdiniGetir()); // ulaşılamadıysa dokunarak tekrar denenir
 
         sunucuyuGoster();
         isletmeAdiniGetir();
@@ -73,15 +88,19 @@ public class GirisActivity extends AppCompatActivity {
 
         btnGiris.setEnabled(false);
         btnGiris.setText("Giriş yapılıyor...");
+        girisUyaniyorYazisi = () -> btnGiris.setText("Sunucu uyanıyor, bekleyin...");
+        zamanlayici.postDelayed(girisUyaniyorYazisi, UYANMA_BEKLEMESI);
         Api.servis().girisYap(new GirisIstegi(kullaniciAdi, sifre)).enqueue(new Cevap<GirisCevabi>(this) {
             @Override
             public void basarili(GirisCevabi cevap) {
+                zamanlayici.removeCallbacks(girisUyaniyorYazisi);
                 Oturum.girisYapildi(cevap);
                 anaEkranaGec();
             }
 
             @Override
             public void basarisiz() {
+                zamanlayici.removeCallbacks(girisUyaniyorYazisi);
                 btnGiris.setEnabled(true);
                 btnGiris.setText("Giriş yap");
             }
@@ -93,20 +112,47 @@ public class GirisActivity extends AppCompatActivity {
         finish();
     }
 
-    // Giriş ekranında işletmenin adı görünsün. Sunucuya ulaşılamazsa sessizce "vulu İYS" kalır.
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        zamanlayici.removeCallbacksAndMessages(null);
+    }
+
+    // Giriş ekranında işletmenin adı görünsün. Bu istek aynı zamanda uyuyan sunucuyu uyandırır
+    // ve sunucunun durumunu ekrana yazar.
     private void isletmeAdiniGetir() {
+        durumYaz("Sunucuya bağlanılıyor...", R.color.soluk_yazi);
+        zamanlayici.removeCallbacks(uyaniyorYazisi);
+        uyaniyorYazisi = () -> durumYaz("Sunucu uyanıyor. İlk bağlantı bir dakika kadar sürebilir...", R.color.vurgu);
+        zamanlayici.postDelayed(uyaniyorYazisi, UYANMA_BEKLEMESI);
+
         Api.servis().isletme().enqueue(new retrofit2.Callback<IsletmeBilgisi>() {
             @Override
             public void onResponse(retrofit2.Call<IsletmeBilgisi> istek, retrofit2.Response<IsletmeBilgisi> cevap) {
-                if (cevap.isSuccessful() && cevap.body() != null && !Yardimci.bosMu(cevap.body().ad)) {
-                    txtIsletme.setText(cevap.body().ad);
+                if (isFinishing() || isDestroyed()) return;
+                zamanlayici.removeCallbacks(uyaniyorYazisi);
+                if (cevap.isSuccessful()) {
+                    durumYaz("Sunucu hazır", R.color.yesil);
+                    if (cevap.body() != null && !Yardimci.bosMu(cevap.body().ad)) {
+                        txtIsletme.setText(cevap.body().ad);
+                    }
+                } else {
+                    durumYaz("Sunucu hazır değil (" + cevap.code() + "). Tekrar denemek için dokunun.", R.color.kirmizi);
                 }
             }
 
             @Override
             public void onFailure(retrofit2.Call<IsletmeBilgisi> istek, Throwable hata) {
+                if (isFinishing() || isDestroyed()) return;
+                zamanlayici.removeCallbacks(uyaniyorYazisi);
+                durumYaz("Sunucuya ulaşılamadı. Tekrar denemek için dokunun.", R.color.kirmizi);
             }
         });
+    }
+
+    private void durumYaz(String yazi, int renk) {
+        txtDurum.setText(yazi);
+        txtDurum.setTextColor(ContextCompat.getColor(this, renk));
     }
 
     private void sunucuyuGoster() {
@@ -135,6 +181,7 @@ public class GirisActivity extends AppCompatActivity {
                 .setNeutralButton("Varsayılan", (d, w) -> {
                     Oturum.sunucuAdresiniKaydet(Oturum.VARSAYILAN_ADRES);
                     sunucuyuGoster();
+                    isletmeAdiniGetir();
                 })
                 .setNegativeButton("Vazgeç", null)
                 .show();

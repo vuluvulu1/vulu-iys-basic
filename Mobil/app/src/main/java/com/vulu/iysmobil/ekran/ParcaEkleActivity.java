@@ -34,6 +34,7 @@ public class ParcaEkleActivity extends TemelActivity {
     private EditText edtArama;
     private List<Parca> tumParcalar = new ArrayList<>();
     private final ParcaAdapter adapter = new ParcaAdapter();
+    private boolean gonderiliyor = false; // parça ekleme isteği yolda mı
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -118,11 +119,21 @@ public class ParcaEkleActivity extends TemelActivity {
     }
 
     private void parcaEkle(Parca parca, int adet) {
+        // Yavaş bağlantıda cevap gelmeden aynı parçaya tekrar dokunulursa stoktan iki kez düşmesin.
+        if (gonderiliyor) {
+            return;
+        }
+        gonderiliyor = true;
         Api.servis().parcaEkle(kayitId, new ParcaKullanIstegi(parca.id, adet)).enqueue(new Cevap<KullanilanParca>(this) {
             @Override
             public void basarili(KullanilanParca eklenen) {
                 Toast.makeText(ParcaEkleActivity.this, eklenen.ad + " eklendi.", Toast.LENGTH_SHORT).show();
                 finish();
+            }
+
+            @Override
+            public void basarisiz() {
+                gonderiliyor = false;
             }
         });
     }
