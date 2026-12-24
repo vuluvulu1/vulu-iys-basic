@@ -1,0 +1,41 @@
+# Render Blueprint: vulu web sitesi (tanıtım sitesi, canlı demo, vulu yönetim sayfası).
+# Bu dosya işletme API'sinin render.yaml'ından ayrıdır; ikisi birbirine bağlanmaz.
+# Render'da "New → Blueprint" ile bu depo seçilir ve Blueprint dosya yolu olarak render-vulu.yaml verilir.
+# "sync: false" olan değerler kurulumda Render panelinden elle girilir; gizli değerler bu dosyaya yazılmaz.
+services:
+  - type: web
+    name: vulu-site-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./SiteApi/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/saglik
+    envVars:
+      - key: Mongo__BaglantiDizesi
+        sync: false
+      - key: Mongo__VeritabaniAdi
+        value: vulu_site
+      - key: IlkCalisan__KullaniciAdi
+        sync: false
+      - key: IlkCalisan__Sifre
+        sync: false
+      # Statik sitenin adresi, örn. https://vulu-site.onrender.com (birden çoksa virgülle).
+      - key: Site__Adres
+        sync: false
+
+  - type: web
+    name: vulu-site
+    runtime: static
+    # Derleme adımı yok; Site/ klasörü olduğu gibi yayımlanır.
+    buildCommand: "true"
+    staticPublishPath: ./Site
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /yonetim.html
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /yonetim.html
+        name: X-Frame-Options
+        value: DENY
