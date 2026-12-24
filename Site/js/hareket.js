@@ -67,10 +67,33 @@ function sayaclariBaslat() {
   });
 }
 
+// Giriş bölümü dışındaki başlık ve kartlar ekrana girerken sırayla süzülerek gelir (bir kez).
+const BELIRENLER = ".bolum .ust-baslik, .bolum .baslik, .kart, .kart-cizgili, .akis-kutu, .adimlar li, .fiyat-karti, .on-izleme, #talep-formu";
+
+function kaydirincaBelir() {
+  const ogeler = [...document.querySelectorAll(BELIRENLER)].filter((oge) => !oge.closest("#ust"));
+  ogeler.forEach((oge) => {
+    const sira = [...oge.parentElement.children].filter((k) => k.matches(BELIRENLER)).indexOf(oge);
+    oge.style.setProperty("--s", Math.min(sira, 5));
+    oge.classList.add("gozuk");
+  });
+  if (!("IntersectionObserver" in window)) {
+    ogeler.forEach((oge) => oge.classList.add("gorundu"));
+    return;
+  }
+  const gozcu = new IntersectionObserver((girdiler) => girdiler.forEach((girdi) => {
+    if (!girdi.isIntersecting) return;
+    girdi.target.classList.add("gorundu");
+    gozcu.unobserve(girdi.target);
+  }), { threshold: 0.15 });
+  ogeler.forEach((oge) => gozcu.observe(oge));
+}
+
 if (typeof document !== "undefined") {
   menuyuBagla();
   if (document.documentElement.classList.contains("hareketli")) {
     sayaclariBaslat();
+    kaydirincaBelir();
   }
 }
 
