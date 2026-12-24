@@ -57,18 +57,9 @@ function ozet(durum, bugun) {
   return sonuc;
 }
 
-// Metin harf içermiyorsa telefon numarası olarak da aranır ("iphone 11" telefonlarla karışmasın).
-function telefonAramasiMi(metin) {
-  return !/\p{L}/u.test(metin) && rakamlar(metin).length >= 3;
-}
-
 function metinEslesir(aranan, ...alanlar) {
   const kucuk = aramaMetni(aranan);
   return alanlar.some((alan) => aramaMetni(alan).includes(kucuk));
-}
-
-function telefonEslesir(aranan, telefon) {
-  return telefonAramasiMi(aranan) && telefonCekirdegi(telefon).includes(telefonCekirdegi(aranan));
 }
 
 // Servis kayıtları listesi: kayıt no, müşteri, cihaz ya da telefonla arama ve duruma göre süzme. Yeniden eskiye.

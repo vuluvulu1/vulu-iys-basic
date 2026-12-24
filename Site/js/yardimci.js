@@ -62,4 +62,12 @@ function aramaMetni(metin) {
   return trKucuk(metin).replace(/ı/g, "i");
 }
 
-if (typeof module !== "undefined") module.exports = { kacis, para, tarihSaat, rakamlar, telefonCekirdegi, whatsappNumarasi, trKucuk, aramaMetni };
+// Arama metni harf içermiyorsa telefon numarası olarak da aranır ("iphone 11" telefonlarla karışmasın).
+// +90, baştaki 0, boşluk, tire ve parantez fark etmez.
+function telefonEslesir(aranan, telefon) {
+  const harfsiz = !/\p{L}/u.test(aranan) && rakamlar(aranan).length >= 3;
+  const cekirdek = telefonCekirdegi(telefon);
+  return harfsiz && cekirdek !== "" && cekirdek.includes(telefonCekirdegi(aranan));
+}
+
+if (typeof module !== "undefined") module.exports = { kacis, para, tarihSaat, rakamlar, telefonCekirdegi, whatsappNumarasi, trKucuk, aramaMetni, telefonEslesir };

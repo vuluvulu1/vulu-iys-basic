@@ -52,3 +52,13 @@ test("aramaMetni: Türkçe küçük harf, ı ile i aynı sayılır", () => {
   assert.strictEqual(y.aramaMetni("ıphone"), "iphone");
   assert.strictEqual(y.aramaMetni("ŞAHİN"), "şahin");
 });
+
+test("telefonEslesir: harf içermeyen arama telefon rakamlarıyla karşılaştırılır", () => {
+  assert.strictEqual(y.telefonEslesir("5320000004", "0532 000 00 04"), true);
+  assert.strictEqual(y.telefonEslesir("+90 532 000 00 04", "0532 000 00 04"), true);
+  assert.strictEqual(y.telefonEslesir("(0532) 000-00-04", "0532 000 00 04"), true);
+  assert.strictEqual(y.telefonEslesir("00 04", "0532 000 00 04"), true);
+  assert.strictEqual(y.telefonEslesir("iphone 11", "0555 201 11 01"), false);
+  assert.strictEqual(y.telefonEslesir("11", "0555 201 11 01"), false);
+  assert.strictEqual(y.telefonEslesir("5320000004", ""), false);
+});
