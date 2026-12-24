@@ -44,3 +44,55 @@
   }
   .js-menu .ust-menu .menu-talep { color: var(--vurgu-acik); font-weight: 600; }
 }
+
+/* ---------- Ortak ---------- */
+:root { --yay: cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* ---------- Açılış ---------- */
+.hareketli .gir { animation: yukariGel 0.7s var(--yay) both; animation-delay: calc(var(--s, 0) * 90ms); }
+.hareketli .vitrin-pencere { animation: pencereGel 0.9s var(--yay) 0.25s both; }
+.hareketli .vitrin-telefon { animation: telefonGel 0.9s var(--yay) 0.5s both; }
+
+@keyframes yukariGel { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pencereGel { from { opacity: 0; transform: translateY(30px) scale(0.96); } }
+@keyframes telefonGel { from { opacity: 0; transform: translate(-30px, 20px) rotate(-4deg); } }
+
+/* ---------- Işık: program görselinin arkasında nefes alan sıcak ışık ---------- */
+.hareketli .vitrin { isolation: isolate; }
+.hareketli .vitrin::before {
+  content: "";
+  position: absolute;
+  inset: -60px -40px -20px 40px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(181, 128, 79, 0.25), transparent 70%);
+  animation: nefes 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes nefes { 50% { transform: scale(1.08); opacity: 0.7; } }
+
+/* ---------- Dokunuş (yalnızca fareli cihazlarda) ---------- */
+@media (hover: hover) {
+  .hareketli .kart,
+  .hareketli .kart-cizgili,
+  .hareketli .akis-kutu { transition: transform 0.3s var(--yay), border-color 0.3s, box-shadow 0.3s; }
+  .hareketli .kart:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--cizgi-acik), 0 16px 30px -18px rgba(181, 128, 79, 0.55); }
+  .hareketli .kart-cizgili:hover,
+  .hareketli .akis-kutu:hover { transform: translateY(-4px); border-color: var(--vurgu); box-shadow: 0 16px 30px -18px rgba(181, 128, 79, 0.55); }
+
+  .hareketli .dugme { transition: transform 0.25s var(--yay), box-shadow 0.25s, filter 0.25s; }
+  .hareketli .dugme:hover { transform: translateY(-2px); }
+  .hareketli .dugme-ana:hover { box-shadow: 0 10px 24px -10px rgba(181, 128, 79, 0.6); }
+
+  /* Ana düğmenin üzerinden geçen ışık */
+  .hareketli .dugme-ana { position: relative; overflow: hidden; }
+  .hareketli .dugme-ana::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s;
+    pointer-events: none;
+  }
+  .hareketli .dugme-ana:hover::after { transform: translateX(120%); }
+}

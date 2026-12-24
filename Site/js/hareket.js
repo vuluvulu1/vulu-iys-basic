@@ -52,8 +52,26 @@ function menuyuBagla() {
   });
 }
 
+// Program görselindeki özet sayıları 0'dan hedefe sayarak getirir.
+function sayaclariBaslat() {
+  document.querySelectorAll("[data-say]").forEach((oge) => {
+    const degerler = sayacDegerleri(Number(oge.dataset.say));
+    oge.textContent = "0";
+    let i = 0;
+    setTimeout(() => {
+      const zaman = setInterval(() => {
+        oge.textContent = degerler[i++];
+        if (i >= degerler.length) clearInterval(zaman);
+      }, 900 / degerler.length);
+    }, 400);
+  });
+}
+
 if (typeof document !== "undefined") {
   menuyuBagla();
+  if (document.documentElement.classList.contains("hareketli")) {
+    sayaclariBaslat();
+  }
 }
 
 if (typeof module !== "undefined") module.exports = { DONGU_ADIMLARI, sayacDegerleri, hareketAcikMi, menuyuDegistir };
