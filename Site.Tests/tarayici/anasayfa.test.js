@@ -106,3 +106,38 @@ test("390 px genişlikte sayfa yatay kaymaz", async () => {
   assert.ok(genislik <= 390, "scrollWidth " + genislik);
   await sayfa.close();
 });
+
+test("telefonda menü tek satır ve ☰ ile açılır", async () => {
+  const { sayfa } = await sayfaAc(tamam, 375);
+  const dugme = sayfa.locator(".menu-dugmesi");
+  const baglanti = sayfa.locator("#ust-menu a[href='#ozellikler']");
+  assert.ok(await dugme.isVisible());
+  assert.ok(!(await baglanti.isVisible()));
+  assert.strictEqual(await dugme.getAttribute("aria-expanded"), "false");
+  const yukseklik = await sayfa.locator(".ust-cubuk").evaluate((e) => e.offsetHeight);
+  assert.ok(yukseklik < 90, "üst çubuk " + yukseklik + " px");
+  await dugme.click();
+  assert.ok(await baglanti.isVisible());
+  assert.strictEqual(await dugme.getAttribute("aria-expanded"), "true");
+  await sayfa.close();
+});
+
+test("telefonda menüdeki bağlantı ve Esc menüyü kapatır", async () => {
+  const { sayfa } = await sayfaAc(tamam, 375);
+  const dugme = sayfa.locator(".menu-dugmesi");
+  await dugme.click();
+  await sayfa.click("#ust-menu a[href='#fiyat']");
+  assert.strictEqual(await dugme.getAttribute("aria-expanded"), "false");
+  await dugme.click();
+  await sayfa.keyboard.press("Escape");
+  assert.strictEqual(await dugme.getAttribute("aria-expanded"), "false");
+  await sayfa.close();
+});
+
+test("geniş ekranda ☰ yok, menü bugünkü gibi", async () => {
+  const { sayfa } = await sayfaAc(tamam, 1280);
+  assert.ok(!(await sayfa.locator(".menu-dugmesi").isVisible()));
+  assert.ok(await sayfa.locator("#ust-menu a[href='#ozellikler']").isVisible());
+  assert.ok(!(await sayfa.locator("#ust-menu .menu-talep").isVisible()));
+  await sayfa.close();
+});

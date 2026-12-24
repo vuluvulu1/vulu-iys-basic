@@ -1,0 +1,46 @@
+/* vulu İYS ana sayfasının hareketleri ve telefondaki üst menü. Davranış js/hareket.js'te.
+   <head>'deki betik <html>'e iki sınıf ekler:
+   - js-menu: JavaScript çalışıyor; telefonda menü ☰ ile açılır. JavaScript yoksa menü bugünkü gibi açık durur.
+   - hareketli: ayrıca "hareketi azalt" kapalı; gizleyip gösteren her hareket bu sınıfın altındadır. */
+
+/* ---------- Üst menü ---------- */
+.menu-dugmesi,
+.menu-talep { display: none; }
+
+@media (max-width: 640px) {
+  .ust-cubuk .kap { gap: 0 10px; padding-top: 12px; padding-bottom: 12px; }
+  .ust-dugmeler { order: 2; margin-left: auto; }
+
+  .js-menu .menu-dugmesi {
+    order: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--cizgi-acik);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--yazi);
+    cursor: pointer;
+  }
+  .js-menu .ust-talep { display: none; }
+
+  .js-menu .ust-menu {
+    order: 4;
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 8px;
+  }
+  .js-menu .ust-menu.acik { display: flex; }
+  .js-menu .ust-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0;
+    border-top: 1px solid var(--cizgi-koyu);
+  }
+  .js-menu .ust-menu .menu-talep { color: var(--vurgu-acik); font-weight: 600; }
+}

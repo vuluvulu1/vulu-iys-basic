@@ -35,8 +35,25 @@ function menuyuDegistir(dugme, menu, acik) {
   return yeni;
 }
 
+// Telefondaki menü: ☰ açar/kapatır; menüdeki bir bağlantı ya da Esc kapatır.
+function menuyuBagla() {
+  const dugme = document.querySelector(".menu-dugmesi");
+  const menu = document.getElementById("ust-menu");
+  if (!dugme || !menu) return;
+  dugme.addEventListener("click", () => menuyuDegistir(dugme, menu));
+  menu.addEventListener("click", (olay) => {
+    if (olay.target.closest("a")) menuyuDegistir(dugme, menu, false);
+  });
+  document.addEventListener("keydown", (olay) => {
+    if (olay.key === "Escape" && menu.classList.contains("acik")) {
+      menuyuDegistir(dugme, menu, false);
+      dugme.focus();
+    }
+  });
+}
+
 if (typeof document !== "undefined") {
-  // Tarayıcıdaki davranış sonraki adımlarda buraya eklenir.
+  menuyuBagla();
 }
 
 if (typeof module !== "undefined") module.exports = { DONGU_ADIMLARI, sayacDegerleri, hareketAcikMi, menuyuDegistir };
