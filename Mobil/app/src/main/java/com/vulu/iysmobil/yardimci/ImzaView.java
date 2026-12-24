@@ -10,10 +10,8 @@ import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 
-import java.io.ByteArrayOutputStream;
-
 // Müşterinin parmağıyla imza attığı beyaz alan.
-// Parmak ekrana değdikçe çizgi (Path) uzar; imza PNG resmi olarak alınıp API'ye gönderilir.
+// Parmak ekrana değdikçe çizgi (Path) uzar; imza resim olarak alınıp (PNG'ye çevrilip) API'ye gönderilir.
 public class ImzaView extends View {
 
     private final Path cizgi = new Path();
@@ -72,15 +70,13 @@ public class ImzaView extends View {
         invalidate();
     }
 
-    // İmzayı beyaz zeminli PNG olarak verir.
-    public byte[] pngOlarakAl() {
+    // İmzayı beyaz zeminli resim olarak verir. Ekrandaki çizgiyi okuduğu için ana iş parçacığında çağrılır;
+    // PNG'ye çevirme işi (yavaş olabilir) çağıran tarafta arka planda yapılır.
+    public Bitmap resimAl() {
         Bitmap resim = Bitmap.createBitmap(getWidth(), getHeight(), Bitmap.Config.ARGB_8888);
         Canvas tuval = new Canvas(resim);
         tuval.drawColor(Color.WHITE);
         tuval.drawPath(cizgi, kalem);
-
-        ByteArrayOutputStream cikti = new ByteArrayOutputStream();
-        resim.compress(Bitmap.CompressFormat.PNG, 100, cikti);
-        return cikti.toByteArray();
+        return resim;
     }
 }

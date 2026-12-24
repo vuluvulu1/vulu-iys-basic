@@ -173,6 +173,10 @@ public class YeniKayitActivity extends TemelActivity {
     // ---- Kaydet ----
 
     private void kaydet() {
+        if (fotografCekici.hazirlaniyorMu()) {
+            Yardimci.uyar(this, "Fotoğraflar hazırlanıyor, birkaç saniye sonra tekrar deneyin.");
+            return;
+        }
         String telefon = edtTelefon.getText().toString().trim();
         String adSoyad = edtAdSoyad.getText().toString().trim();
 

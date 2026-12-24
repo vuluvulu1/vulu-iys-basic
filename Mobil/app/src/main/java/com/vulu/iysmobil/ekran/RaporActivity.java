@@ -89,6 +89,10 @@ public class RaporActivity extends TemelActivity {
     }
 
     private void kaydet() {
+        if (fotografCekici.hazirlaniyorMu()) {
+            Yardimci.uyar(this, "Fotoğraflar hazırlanıyor, birkaç saniye sonra tekrar deneyin.");
+            return;
+        }
         String metin = edtMetin.getText().toString().trim();
         String durum = seciliDurum();
         boolean durumDegisti = !durum.equals(suankiDurum);

@@ -1,5 +1,6 @@
 package com.vulu.iysmobil.ekran;
 
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -14,6 +15,7 @@ import com.vulu.iysmobil.R;
 import com.vulu.iysmobil.model.Durumlar;
 import com.vulu.iysmobil.model.ServisKaydi;
 import com.vulu.iysmobil.yardimci.Api;
+import com.vulu.iysmobil.yardimci.ArkaPlan;
 import com.vulu.iysmobil.yardimci.Cevap;
 import com.vulu.iysmobil.yardimci.FotografTuru;
 import com.vulu.iysmobil.yardimci.Fotograflar;
@@ -149,17 +151,36 @@ public class TeslimActivity extends TemelActivity {
     // 2) İmza rapor olarak eklenir; aynı raporda durum "Teslim edildi" olur.
     private void imzayiGonder() {
         File dosya = new File(getCacheDir(), "fotograflar/imza_" + System.currentTimeMillis() + ".png");
-        try {
-            dosya.getParentFile().mkdirs();
-            FileOutputStream yazici = new FileOutputStream(dosya);
-            yazici.write(imza.pngOlarakAl());
-            yazici.close();
-        } catch (Exception e) {
-            Yardimci.uyar(this, "İmza kaydedilemedi: " + e.getMessage());
-            butonuAc();
-            return;
-        }
+        Bitmap resim = imza.resimAl();
 
+        // PNG'ye çevirip dosyaya yazmak ekranı dondurmasın diye arka planda yapılır.
+        ArkaPlan.calistir(() -> {
+            String hata = null;
+            try {
+                dosya.getParentFile().mkdirs();
+                FileOutputStream yazici = new FileOutputStream(dosya);
+                resim.compress(Bitmap.CompressFormat.PNG, 100, yazici);
+                yazici.close();
+            } catch (Exception e) {
+                hata = e.getMessage();
+            }
+            String sonHata = hata;
+            ArkaPlan.anaEkranda(() -> {
+                if (isFinishing() || isDestroyed()) {
+                    dosya.delete();
+                    return;
+                }
+                if (sonHata != null) {
+                    Yardimci.uyar(this, "İmza kaydedilemedi: " + sonHata);
+                    butonuAc();
+                    return;
+                }
+                imzaDosyasiniYukle(dosya);
+            });
+        });
+    }
+
+    private void imzaDosyasiniYukle(File dosya) {
         Api.servis().raporEkle(kayitId,
                 Fotograflar.metin("Cihaz müşteriye teslim edildi."),
                 Fotograflar.metin(Durumlar.TESLIM_EDILDI),
