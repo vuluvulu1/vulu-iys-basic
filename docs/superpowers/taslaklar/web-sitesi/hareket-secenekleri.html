@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vulu İYS · Hareket seçenekleri (taslak)</title>
+<style>
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url(../../../../Site/fontlar/inter-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url(../../../../Site/fontlar/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-display: swap;
+  src: url(../../../../Site/fontlar/space-grotesk-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-display: swap;
+  src: url(../../../../Site/fontlar/space-grotesk-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+
+:root {
+  --arka: #1a110a; --arka-2: #21160d; --yuzey: #2b1a10; --kutu: #3a2416; --cizgi: #4a3020; --cizgi-acik: #6e4a30;
+  --yazi: #f3e6d6; --soluk: #d9c3ab; --soluk-2: #b89a7c; --vurgu: #b5804f; --vurgu-acik: #c99463;
+  --mavi: #8fb3d9; --yesil: #8bc48a; --kirmizi: #e5604d;
+  --yay: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--arka); color: var(--yazi); font: 15px/1.55 Inter, system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; margin: 0; letter-spacing: -.01em; }
+
+/* ---------- Üst seçim çubuğu (taslağa ait, sitede olmayacak) ---------- */
+.secici { position: sticky; top: 0; z-index: 50; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding: 10px 20px; background: #0f0a06ee; border-bottom: 1px solid var(--cizgi); backdrop-filter: blur(8px); }
+.secici b { margin-right: 8px; font-weight: 600; color: var(--soluk); }
+.secici button { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--cizgi-acik); background: transparent; color: var(--yazi); }
+.secici button.secili { background: var(--vurgu); border-color: var(--vurgu); color: #1a110a; }
+.secici .tekrar { margin-left: auto; border-style: dashed; }
+.aciklama { max-width: 1120px; margin: 18px auto 0; padding: 0 24px; color: var(--soluk-2); font-size: 14px; }
+.aciklama strong { color: var(--yazi); }
+
+.secenek { display: none; }
+.secenek.acik { display: block; }
+
+/* ---------- Ortak sayfa parçaları ---------- */
+.kap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.ust { display: flex; align-items: center; gap: 26px; padding: 18px 0; }
+.logo { font: 700 20px "Space Grotesk"; } .logo span { color: var(--vurgu); font-size: 14px; margin-left: 3px; }
+.menu { display: flex; gap: 20px; font-size: 14px; color: var(--soluk); }
+.ust .sag { margin-left: auto; display: flex; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600;
+  font-size: 15px; border: 1px solid var(--cizgi-acik); color: var(--yazi); background: transparent; text-decoration: none;
+  position: relative; overflow: hidden; transition: transform .25s var(--yay), background .25s, box-shadow .25s; }
+.btn.ana { background: var(--vurgu); border-color: var(--vurgu); color: #1a110a; }
+.btn.kucuk { padding: 8px 14px; font-size: 13px; }
+
+.kahraman { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; padding: 56px 0 72px; }
+.etiket { font-size: 13px; font-weight: 600; color: var(--vurgu-acik); }
+.kahraman h1 { font-size: 50px; line-height: 1.08; margin: 14px 0 18px; }
+.kahraman p { color: var(--soluk); font-size: 17px; max-width: 470px; margin: 0 0 26px; }
+.butonlar { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Program görseli */
+.sahne { position: relative; height: 380px; }
+.pencere { position: absolute; right: 0; top: 0; width: 88%; background: var(--yuzey); border: 1px solid var(--cizgi);
+  border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px -20px #000c; }
+.pencere-ust { padding: 8px 12px; font-size: 11px; color: var(--soluk-2); border-bottom: 1px solid var(--cizgi); display: flex; justify-content: space-between; }
+.pencere-ic { display: grid; grid-template-columns: 110px 1fr; min-height: 300px; }
+.yan { background: var(--arka-2); padding: 12px 8px; font-size: 12px; color: var(--soluk-2); display: grid; gap: 4px; align-content: start; }
+.yan b { color: var(--yazi); font-family: "Space Grotesk"; margin-bottom: 8px; }
+.yan .s { background: var(--kutu); color: var(--yazi); border-radius: 6px; padding: 5px 7px; }
+.yan div { padding: 5px 7px; }
+.ana-alan { padding: 14px; }
+.ana-alan h3 { font-size: 15px; margin: 2px 0 12px; }
+.ozet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.ozet div { background: var(--kutu); border-radius: 8px; padding: 8px 10px; font-size: 10px; color: var(--soluk-2); }
+.ozet strong { display: block; font: 700 22px "Space Grotesk"; color: var(--yazi); }
+.liste { display: grid; gap: 6px; }
+.satir { display: grid; grid-template-columns: 74px 1fr auto; gap: 8px; align-items: center; background: var(--arka-2);
+  border-radius: 7px; padding: 7px 10px; font-size: 11px; color: var(--soluk); }
+.satir em { font-style: normal; color: var(--soluk-2); }
+.durum { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; transition: background .4s, color .4s; }
+.durum.devam { color: var(--mavi); background: #8fb3d91f; }
+.durum.tamam { color: var(--yesil); background: #8bc48a1f; }
+.durum.yeni { color: var(--vurgu-acik); background: #c994632b; }
+
+.telefon { position: absolute; left: 0; bottom: 0; width: 168px; height: 300px; background: #120b06; border: 6px solid #2a1c12;
+  border-radius: 26px; padding: 14px 10px; box-shadow: 0 30px 50px -20px #000; display: grid; gap: 8px; align-content: start; font-size: 10px; }
+.telefon .baslik { display: flex; justify-content: space-between; color: var(--soluk); font-weight: 600; }
+.telefon .t-btn { background: var(--vurgu); color: #1a110a; text-align: center; font-weight: 700; border-radius: 8px; padding: 8px; }
+.telefon .t-btn.ikinci { background: transparent; color: var(--yazi); border: 1px solid var(--cizgi-acik); position: relative; overflow: hidden; }
+.telefon .kart { background: var(--yuzey); border-radius: 8px; padding: 7px 8px; color: var(--soluk-2); }
+.telefon .kart b { display: block; color: var(--yazi); font-size: 11px; }
+
+.bolum { padding: 72px 0; border-top: 1px solid var(--cizgi); }
+.bolum h2 { font-size: 34px; margin: 8px 0 28px; max-width: 560px; }
+.kartlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.k { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 14px; padding: 22px; transition: transform .3s var(--yay), border-color .3s, box-shadow .3s; }
+.k .ikon { width: 36px; height: 36px; border-radius: 9px; background: var(--kutu); display: grid; place-items: center; color: var(--vurgu-acik); margin-bottom: 14px; font-size: 18px; }
+.k h3 { font-size: 17px; margin-bottom: 8px; }
+.k p { margin: 0; color: var(--soluk-2); font-size: 14px; }
+
+/* =========================================================
+   A · SAKİN VE ŞIK
+   ========================================================= */
+.a .gir { opacity: 0; transform: translateY(18px); }
+.a.oynat .gir { animation: yukariGel .7s var(--yay) forwards; animation-delay: calc(var(--s, 0) * 90ms); }
+.a .gozuk { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--yay), transform .7s var(--yay); transition-delay: calc(var(--s, 0) * 90ms); }
+.a .gozuk.gorundu { opacity: 1; transform: none; }
+.a .k:hover { transform: translateY(-4px); border-color: var(--cizgi-acik); }
+.a .btn:hover { transform: translateY(-2px); }
+@keyframes yukariGel { to { opacity: 1; transform: none; } }
+
+/* =========================================================
+   B · CANLI ÜRÜN
+   ========================================================= */
+.b .kahraman { grid-template-columns: .9fr 1.2fr; }
+.b .sahne { height: 420px; }
+.b .sahne::before { content: ""; position: absolute; inset: -60px -40px -40px 0; z-index: -1;
+  background: radial-gradient(closest-side, #b5804f40, transparent 70%); animation: nefes 6s ease-in-out infinite; }
+@keyframes nefes { 50% { transform: scale(1.08); opacity: .7; } }
+.b .gir { opacity: 0; transform: translateY(18px); }
+.b.oynat .gir { animation: yukariGel .7s var(--yay) forwards; animation-delay: calc(var(--s, 0) * 90ms); }
+.b.oynat .pencere { animation: pencereGel .9s var(--yay) .25s both; }
+.b.oynat .telefon { animation: telefonGel .9s var(--yay) .5s both; }
+@keyframes pencereGel { from { opacity: 0; transform: translateY(30px) scale(.96); } }
+@keyframes telefonGel { from { opacity: 0; transform: translate(-30px, 20px) rotate(-4deg); } }
+.b .yeni-satir { animation: satirGel .6s var(--yay); }
+@keyframes satirGel { from { opacity: 0; transform: translateY(-10px); max-height: 0; } to { max-height: 40px; } }
+.b .durum.parla { animation: parla 1s ease-out; }
+@keyframes parla { 0% { box-shadow: 0 0 0 0 #8bc48a88; } 100% { box-shadow: 0 0 0 10px #8bc48a00; } }
+.b .t-btn.ikinci.tara::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: var(--vurgu-acik);
+  box-shadow: 0 0 10px var(--vurgu-acik); animation: tara 1.2s ease-in-out 2; top: 0; }
+@keyframes tara { 50% { top: calc(100% - 2px); } }
+.b .bildirim { position: absolute; right: 0; bottom: 16px; background: #22301f; border: 1px solid #3c5a37; color: #cfe8cc;
+  font-size: 12px; font-weight: 600; padding: 9px 12px; border-radius: 10px; box-shadow: 0 12px 30px -10px #000;
+  opacity: 0; transform: translateY(8px) scale(.96); transition: all .45s var(--yay); pointer-events: none; }
+.b .bildirim.goster { opacity: 1; transform: none; }
+.b .btn.ana::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, #fff6 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .7s; }
+.b .btn.ana:hover::after { transform: translateX(120%); }
+.b .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px #b5804f99; }
+.b .gozuk { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--yay), transform .7s var(--yay); transition-delay: calc(var(--s, 0) * 90ms); }
+.b .gozuk.gorundu { opacity: 1; transform: none; }
+.b .k:hover { transform: translateY(-4px); border-color: var(--vurgu); box-shadow: 0 16px 30px -18px #b5804f88; }
+
+/* =========================================================
+   C · İDDİALI VE MODERN
+   ========================================================= */
+.c { position: relative; overflow: hidden; background: #140c07; }
+.c .lekeler { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.c .leke { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; }
+.c .l1 { width: 520px; height: 520px; background: #b5804f; top: -160px; right: -80px; animation: suz1 16s ease-in-out infinite; }
+.c .l2 { width: 420px; height: 420px; background: #8a3a22; top: 220px; left: -160px; animation: suz2 19s ease-in-out infinite; }
+.c .l3 { width: 300px; height: 300px; background: #c99463; top: 520px; right: 20%; opacity: .3; animation: suz1 22s ease-in-out infinite reverse; }
+@keyframes suz1 { 50% { transform: translate(-80px, 60px) scale(1.1); } }
+@keyframes suz2 { 50% { transform: translate(90px, -40px) scale(.9); } }
+.c .kap { position: relative; z-index: 1; }
+.c .ust { margin-top: 12px; padding: 12px 18px; border-radius: 16px; background: #ffffff0a; border: 1px solid #ffffff14; backdrop-filter: blur(14px); }
+.c .kahraman h1 { font-size: 60px; }
+.c .kahraman h1 .kelime { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(20px); }
+.c.oynat .kahraman h1 .kelime { animation: kelimeGel .8s var(--yay) forwards; animation-delay: calc(var(--k) * 70ms + 100ms); }
+@keyframes kelimeGel { to { opacity: 1; filter: none; transform: none; } }
+.c .parlak { background: linear-gradient(90deg, #f3e6d6, #c99463, #f3e6d6); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: kay 5s linear infinite; }
+@keyframes kay { to { background-position: -200% 0; } }
+.c .gir { opacity: 0; transform: translateY(18px); }
+.c.oynat .gir { animation: yukariGel .7s var(--yay) forwards; animation-delay: calc(var(--s, 0) * 90ms + 500ms); }
+.c .sahne { perspective: 1200px; }
+.c .egik { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .25s ease-out; }
+.c .pencere, .c .telefon .kart, .c .k { background: #2b1a10b3; border-color: #ffffff1a; backdrop-filter: blur(16px); }
+.c .telefon { transform: translateZ(60px); }
+.c .btn.ana { background: linear-gradient(135deg, #d9a26f, #b5804f); box-shadow: 0 10px 30px -10px #b5804faa; }
+.c .btn:hover { transform: translateY(-2px) scale(1.02); }
+.c .serit { overflow: hidden; border-block: 1px solid #ffffff14; padding: 14px 0; position: relative; z-index: 1;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.c .serit-ic { display: flex; gap: 48px; width: max-content; animation: serit 28s linear infinite; font: 600 18px "Space Grotesk"; color: var(--soluk); }
+.c .serit-ic span::before { content: "✦"; color: var(--vurgu); margin-right: 48px; }
+@keyframes serit { to { transform: translateX(-50%); } }
+.c .bolum { border-top: 0; }
+.c .gozuk { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity .8s var(--yay), transform .8s var(--yay); transition-delay: calc(var(--s, 0) * 110ms); }
+.c .gozuk.gorundu { opacity: 1; transform: none; }
+.c .k { position: relative; }
+.c .k:hover { transform: translateY(-6px); border-color: #c9946380; }
+.c .k::before { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), #c9946322, transparent 60%); }
+.c .k:hover::before { opacity: 1; }
+
+/* Hareket istemeyenler için her şey sabit */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .gir, .gozuk, .kelime { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="secici">
+  <b>Seçenek:</b>
+  <button data-ac="a" class="secili">A · Sakin ve şık</button>
+  <button data-ac="b">B · Canlı ürün</button>
+  <button data-ac="c">C · İddialı ve modern</button>
+  <button class="tekrar" id="tekrar">↻ Hareketleri baştan oynat</button>
+</div>
+
+<p class="aciklama" id="aciklama"></p>
+
+<!-- ======================= A ======================= -->
+<section class="secenek a acik" data-ad="a">
+  <div class="kap">
+    <header class="ust gir" style="--s:0"><div class="logo">vulu<span>İYS</span></div>
+      <nav class="menu"><span>Özellikler</span><span>Nasıl çalışır</span><span>Canlı demo</span><span>Fiyat</span></nav>
+      <div class="sag"><a class="btn kucuk">Demo talep et</a><a class="btn kucuk ana">WhatsApp</a></div></header>
+    <div class="kahraman">
+      <div>
+        <div class="etiket gir" style="--s:1">Teknik servisler için yönetim programı</div>
+        <h1 class="gir" style="--s:2">Servisinize gelen her cihaz, baştan sona kayıt altında.</h1>
+        <p class="gir" style="--s:3">Müşteri kabulünden teslime kadar her iş tek yerde: ofiste masaüstü programı, tezgâhta teknisyenin telefonu.</p>
+        <div class="butonlar gir" style="--s:4"><a class="btn ana">Canlı demoyu dene →</a><a class="btn">WhatsApp'tan yazın</a></div>
+      </div>
+      <div class="sahne gir" style="--s:3">__SAHNE__</div>
+    </div>
+  </div>
+  <div class="bolum"><div class="kap">__KARTLAR__</div></div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="secenek b" data-ad="b">
+  <div class="kap">
+    <header class="ust gir" style="--s:0"><div class="logo">vulu<span>İYS</span></div>
+      <nav class="menu"><span>Özellikler</span><span>Nasıl çalışır</span><span>Canlı demo</span><span>Fiyat</span></nav>
+      <div class="sag"><a class="btn kucuk">Demo talep et</a><a class="btn kucuk ana">WhatsApp</a></div></header>
+    <div class="kahraman">
+      <div>
+        <div class="etiket gir" style="--s:1">Teknik servisler için yönetim programı</div>
+        <h1 class="gir" style="--s:2">Servisinize gelen her cihaz, baştan sona kayıt altında.</h1>
+        <p class="gir" style="--s:3">Müşteri kabulünden teslime kadar her iş tek yerde: ofiste masaüstü programı, tezgâhta teknisyenin telefonu.</p>
+        <div class="butonlar gir" style="--s:4"><a class="btn ana">Canlı demoyu dene →</a><a class="btn">WhatsApp'tan yazın</a></div>
+      </div>
+      <div class="sahne">__SAHNE__<div class="bildirim" id="b-bildirim">✓ WhatsApp mesajı hazır: "Cihazınız teslime hazır"</div></div>
+    </div>
+  </div>
+  <div class="bolum"><div class="kap">__KARTLAR__</div></div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="secenek c" data-ad="c">
+  <div class="lekeler"><div class="leke l1"></div><div class="leke l2"></div><div class="leke l3"></div></div>
+  <div class="kap">
+    <header class="ust"><div class="logo">vulu<span>İYS</span></div>
+      <nav class="menu"><span>Özellikler</span><span>Nasıl çalışır</span><span>Canlı demo</span><span>Fiyat</span></nav>
+      <div class="sag"><a class="btn kucuk">Demo talep et</a><a class="btn kucuk ana">WhatsApp</a></div></header>
+    <div class="kahraman">
+      <div>
+        <div class="etiket gir" style="--s:0">Teknik servisler için yönetim programı</div>
+        <h1 id="c-baslik">Servisinize gelen her cihaz, baştan sona <span class="parlak">kayıt altında.</span></h1>
+        <p class="gir" style="--s:2">Müşteri kabulünden teslime kadar her iş tek yerde: ofiste masaüstü programı, tezgâhta teknisyenin telefonu.</p>
+        <div class="butonlar gir" style="--s:3"><a class="btn ana">Canlı demoyu dene →</a><a class="btn">WhatsApp'tan yazın</a></div>
+      </div>
+      <div class="sahne gir" style="--s:1" id="c-sahne"><div class="egik" id="c-egik">__SAHNE__</div></div>
+    </div>
+  </div>
+  <div class="serit"><div class="serit-ic">
+    <span>Cep telefonu servisleri</span><span>Bilgisayar ve laptop servisleri</span><span>Tablet ve elektronik onarım</span><span>Birden çok teknisyenli dükkânlar</span>
+    <span>Cep telefonu servisleri</span><span>Bilgisayar ve laptop servisleri</span><span>Tablet ve elektronik onarım</span><span>Birden çok teknisyenli dükkânlar</span>
+  </div></div>
+  <div class="bolum"><div class="kap">__KARTLAR__</div></div>
+</section>
+
+<template id="sahne-sablon">
+  <div class="pencere">
+    <div class="pencere-ust"><span>Düzce Bilişim</span><span>– □ ×</span></div>
+    <div class="pencere-ic">
+      <div class="yan"><b>Düzce Bilişim</b><div>Müşteriler</div><div class="s">Servis kayıtları</div><div>Stok</div><div>Raporlar</div></div>
+      <div class="ana-alan">
+        <div style="font-size:11px;color:var(--soluk-2)">Hoş geldin, Selin</div>
+        <h3>Bugünün özeti</h3>
+        <div class="ozet"><div>Açık iş<strong data-say="7">7</strong></div><div>Teslim bekleyen<strong data-say="3">3</strong></div><div>Bugün açılan<strong data-say="2">2</strong></div></div>
+        <div class="liste">
+          <div class="satir"><em>SK-00040</em>iPhone 11 · Emine Kurt<span class="durum devam">Devam ediyor</span></div>
+          <div class="satir"><em>SK-00039</em>ThinkPad E14 · Ali Kılıç<span class="durum devam">Devam ediyor</span></div>
+          <div class="satir"><em>SK-00038</em>Galaxy S21 · Elif Yıldız<span class="durum tamam">Tamamlandı</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="telefon">
+    <div class="baslik"><span>Merhaba Emre</span><span style="color:var(--soluk-2)">Çıkış</span></div>
+    <div class="t-btn">+ Yeni kayıt aç</div>
+    <div class="t-btn ikinci">QR okut</div>
+    <div class="kart">SK-00036 · Devam ediyor<b>Redmi Note 12</b></div>
+    <div class="kart">SK-00035 · Beklemede<b>Galaxy A54</b></div>
+  </div>
+</template>
+
+<template id="kartlar-sablon">
+  <div class="etiket gozuk">Özellikler</div>
+  <h2 class="gozuk" style="--s:1">Bir teknik servisin günlük işi, baştan sona tek programda.</h2>
+  <div class="kartlar">
+    <div class="k gozuk" style="--s:2"><div class="ikon">▦</div><h3>Kabul formu ve QR kod</h3><p>Kayıt açılınca QR kodlu kabul formu hazırlanır ve müşteriye WhatsApp'tan PDF olarak gönderilir.</p></div>
+    <div class="k gozuk" style="--s:3"><div class="ikon">▯</div><h3>Teknisyenin telefonu</h3><p>Teknisyen tezgâhtan ayrılmadan kayıt açar, seri numarasını barkoddan okur, fotoğraf çeker.</p></div>
+    <div class="k gozuk" style="--s:4"><div class="ikon">◉</div><h3>Silinmeyen, fotoğraflı geçmiş</h3><p>Her rapor tarih, saat ve kişiyle saklanır; sonradan değiştirilemez.</p></div>
+  </div>
+</template>
+
+<script>
+// Ortak parçaları üç seçeneğe yerleştir
+const sahne = document.getElementById("sahne-sablon").innerHTML;
+const kartlar = document.getElementById("kartlar-sablon").innerHTML;
+document.querySelectorAll(".secenek").forEach(s => {
+  s.innerHTML = s.innerHTML.replace("__SAHNE__", sahne).replace("__KARTLAR__", kartlar);
+});
+
+// C: başlığı kelimelere böl
+const baslik = document.getElementById("c-baslik");
+let k = 0;
+baslik.childNodes.forEach(n => {
+  if (n.nodeType === 3) {
+    const parca = document.createElement("span");
+    parca.innerHTML = n.textContent.split(" ").filter(Boolean).map(w => `<span class="kelime" style="--k:${k++}">${w}</span>`).join(" ") + " ";
+    n.replaceWith(parca);
+  } else { n.classList.add("kelime"); n.style.setProperty("--k", k++); }
+});
+
+const ACIKLAMA = {
+  a: "<strong>A · Sakin ve şık.</strong> Bugünkü tasarım korunur. Sayfa açılırken parçalar sırayla yumuşakça belirir, sayılar sayarak gelir, aşağı kaydırdıkça bölümler süzülerek gelir, kartlar üstüne gelince hafifçe kalkar. En hafif, en güvenli seçenek.",
+  b: "<strong>B · Canlı ürün.</strong> A'daki her şey, artı: program görseli büyür ve kendi kendine çalışır. Listeye yeni kayıt düşer, bir işin durumu \"Tamamlandı\" olur, telefonda QR okunur, WhatsApp mesajı hazır bildirimi çıkar. Ziyaretçi programın ne yaptığını okumadan görür. Arkada hafif, nefes alan sıcak bir ışık var.",
+  c: "<strong>C · İddialı ve modern.</strong> Arkada yavaşça süzülen sıcak ışık lekeleri, buzlu cam kartlar, kelime kelime beliren büyük başlık, kayan \"kimler için\" şeridi. Program görseli fareyi takip ederek hafifçe eğilir. Göze en çok çarpan; ama zayıf telefonlarda en ağır olan da bu.",
+};
+
+// Sayıları sayarak getir
+function say(kok) {
+  kok.querySelectorAll("[data-say]").forEach(el => {
+    const hedef = +el.dataset.say; let i = 0;
+    el.textContent = "0";
+    const z = setInterval(() => { el.textContent = ++i; if (i >= hedef) clearInterval(z); }, 900 / hedef);
+  });
+}
+
+// Kaydırınca belirme
+const gozcu = new IntersectionObserver(girdiler => girdiler.forEach(g => {
+  if (g.isIntersecting) { g.target.classList.add("gorundu"); gozcu.unobserve(g.target); }
+}), { threshold: .2 });
+
+// B: kendi kendine çalışan küçük hikâye (döngü)
+let bZaman = [];
+function bHikaye() {
+  bZaman.forEach(clearTimeout); bZaman = [];
+  const kok = document.querySelector(".b");
+  const liste = kok.querySelector(".liste");
+  const ikinci = kok.querySelector(".t-btn.ikinci");
+  const bildirim = document.getElementById("b-bildirim");
+  const tur = () => {
+    liste.querySelectorAll(".yeni-satir").forEach(s => s.remove());
+    const satirlar = liste.querySelectorAll(".satir");
+    const d = satirlar[1].querySelector(".durum");
+    d.className = "durum devam"; d.textContent = "Devam ediyor";
+    if (satirlar.length > 3) satirlar[satirlar.length - 1].style.display = "";
+    bZaman.push(setTimeout(() => {
+      const y = document.createElement("div");
+      y.className = "satir yeni-satir";
+      y.innerHTML = '<em>SK-00041</em>Galaxy A54 · Mert Aydın<span class="durum yeni">Yeni</span>';
+      liste.prepend(y);
+      liste.lastElementChild.style.display = "none";
+      const a = kok.querySelector("[data-say='2']"); if (a) a.textContent = "3";
+    }, 1400));
+    bZaman.push(setTimeout(() => { ikinci.classList.add("tara"); }, 3000));
+    bZaman.push(setTimeout(() => { ikinci.classList.remove("tara"); d.className = "durum tamam parla"; d.textContent = "Tamamlandı"; }, 5500));
+    bZaman.push(setTimeout(() => bildirim.classList.add("goster"), 6000));
+    bZaman.push(setTimeout(() => bildirim.classList.remove("goster"), 8800));
+    bZaman.push(setTimeout(() => { liste.lastElementChild.style.display = ""; tur(); }, 10500));
+  };
+  tur();
+}
+
+// C: fareyle eğilme ve kartlarda ışık
+const cSahne = document.getElementById("c-sahne"), cEgik = document.getElementById("c-egik");
+cSahne.addEventListener("mousemove", e => {
+  const r = cSahne.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  cEgik.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg)`;
+});
+cSahne.addEventListener("mouseleave", () => cEgik.style.transform = "");
+document.querySelectorAll(".c .k").forEach(kart => kart.addEventListener("mousemove", e => {
+  const r = kart.getBoundingClientRect();
+  kart.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  kart.style.setProperty("--my", (e.clientY - r.top) + "px");
+}));
+
+// Seçenek değiştirme ve yeniden oynatma
+function ac(ad) {
+  document.querySelectorAll(".secici [data-ac]").forEach(b => b.classList.toggle("secili", b.dataset.ac === ad));
+  document.querySelectorAll(".secenek").forEach(s => s.classList.toggle("acik", s.dataset.ad === ad));
+  document.getElementById("aciklama").innerHTML = ACIKLAMA[ad];
+  const kok = document.querySelector("." + ad);
+  kok.classList.remove("oynat"); void kok.offsetWidth; kok.classList.add("oynat");
+  kok.querySelectorAll(".gozuk").forEach(el => { el.classList.remove("gorundu"); gozcu.observe(el); });
+  setTimeout(() => say(kok), ad === "c" ? 700 : 400);
+  if (ad === "b") bHikaye(); else { bZaman.forEach(clearTimeout); }
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll(".secici [data-ac]").forEach(b => b.addEventListener("click", () => ac(b.dataset.ac)));
+document.getElementById("tekrar").addEventListener("click", () => ac(document.querySelector(".secici .secili").dataset.ac));
+ac("a");
+</script>
+</body>
+</html>
