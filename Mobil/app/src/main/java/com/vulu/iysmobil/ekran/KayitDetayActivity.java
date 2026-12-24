@@ -41,7 +41,9 @@ public class KayitDetayActivity extends TemelActivity {
 
     private TextView txtNo, txtDurum, txtCihaz, txtBilgi, txtSorun, txtYapilanBaslik, txtYapilanIslem, txtUcret;
     private LinearLayout kutuParcalar, kutuGecmis;
-    private MaterialButton btnForm, btnRapor, btnParca, btnTeslim;
+    private MaterialButton btnForm, btnRapor, btnParca, btnTeslim, btnHazirHaber;
+    private View kutuHazir;
+    private TextView txtHaberDurumu;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,6 +67,10 @@ public class KayitDetayActivity extends TemelActivity {
         btnRapor = findViewById(R.id.btnRapor);
         btnParca = findViewById(R.id.btnParca);
         btnTeslim = findViewById(R.id.btnTeslim);
+        kutuHazir = findViewById(R.id.kutuHazir);
+        btnHazirHaber = findViewById(R.id.btnHazirHaber);
+        txtHaberDurumu = findViewById(R.id.txtHaberDurumu);
+        btnHazirHaber.setOnClickListener(v -> whatsAppAc());
 
         findViewById(R.id.btnAra).setOnClickListener(v -> {
             if (kayit != null) Yardimci.musteriyiAra(this, kayit.musteriTelefon);
@@ -128,6 +134,9 @@ public class KayitDetayActivity extends TemelActivity {
         boolean teslimEdildi = Durumlar.TESLIM_EDILDI.equals(kayit.durum);
         btnForm.setText(teslimEdildi ? "Teslim formu" : "Kabul formu");
         findViewById(R.id.kutuIsButonlari).setVisibility(kayit.kapaliMi() ? View.GONE : View.VISIBLE);
+
+        // Cihaz hazırsa müşteriye haber verme butonu öne çıkar; haber verilip verilmediği geçmiş gelince yazılır.
+        kutuHazir.setVisibility(Durumlar.TAMAMLANDI.equals(kayit.durum) ? View.VISIBLE : View.GONE);
     }
 
     private void parcalariGoster() {
@@ -183,6 +192,7 @@ public class KayitDetayActivity extends TemelActivity {
     }
 
     private void gecmisiGoster(List<IslemKaydi> gecmis) {
+        haberDurumunuGoster(gecmis);
         kutuGecmis.removeAllViews();
         LayoutInflater sisirici = LayoutInflater.from(this);
         int resimBoyutu = (int) (80 * getResources().getDisplayMetrics().density);
@@ -218,6 +228,21 @@ public class KayitDetayActivity extends TemelActivity {
         }
     }
 
+    // Geçmişte "Müşteri WhatsApp ile bilgilendirildi (Tamamlandı)." notu varsa müşteriye hazır olduğu söylenmiştir.
+    // Bu notu hem telefon hem masaüstü aynı metinle yazar. Geçmiş en yeniden eskiye sıralı gelir.
+    private void haberDurumunuGoster(List<IslemKaydi> gecmis) {
+        String arananNot = "Müşteri WhatsApp ile bilgilendirildi (" + Durumlar.TAMAMLANDI + ")";
+        for (IslemKaydi satir : gecmis) {
+            if (satir.aciklama != null && satir.aciklama.startsWith(arananNot)) {
+                txtHaberDurumu.setText("Müşteriye haber verildi: " + Yardimci.tarih(satir.tarih) + "  ·  " + satir.kullaniciAdi);
+                btnHazirHaber.setText("Müşteriye tekrar haber ver");
+                return;
+            }
+        }
+        txtHaberDurumu.setText("Müşteriye henüz haber verilmedi.");
+        btnHazirHaber.setText("Cihaz hazır: müşteriye haber ver");
+    }
+
     // ---- İletişim ve form ----
 
     // Durumuna uygun mesajı WhatsApp'ta hazır açar. Mesajı teknisyen gönderir; geçmişe not düşülür.
@@ -236,6 +261,7 @@ public class KayitDetayActivity extends TemelActivity {
         Api.servis().notEkle(kayitId, not).enqueue(new Cevap<Void>(this) {
             @Override
             public void basarili(Void sonuc) {
+                gecmisiGetir(); // "haber verildi" yazısı ve geçmiş güncellensin
             }
         });
     }

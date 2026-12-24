@@ -66,6 +66,10 @@ bağlanır; telefonda girilen her şey masaüstünde de görünür.
 - **Parça ekle:** stok görülerek kullanılan parça eklenir, stoktan düşer. Yanlış parça uzun basılarak çıkarılır.
 - **Teslim et:** yapılan işlem, işçilik ücreti, ödeme ve müşterinin ekrana attığı imza. İmza teslim formuna basılır.
 - **Ara / WhatsApp:** müşteriyi tek dokunuşla arama ya da durumuna uygun mesajı WhatsApp'ta hazır açma.
+- **Cihaz hazır:** durum "Tamamlandı" olunca kayıtta büyük bir "müşteriye haber ver" butonu çıkar; tutarı da yazan
+  hazır mesajı WhatsApp'ta açılır. Altında müşteriye daha önce ne zaman, kimin haber verdiği yazar (masaüstünden
+  verilenler dahil).
+- **Liste:** ana ekranda durum çipleriyle (her birinde kayıt sayısı) süzme; liste aşağı çekilince yenilenir.
 
 Fotoğraflar telefonda küçültülüp (en fazla 1600 px) MongoDB'deki `fotograflar` koleksiyonuna yazılır. Telefonun
 galerisine düşmez, yüklendikten sonra telefondan silinir. 30 dakika kullanılmayan uygulamada oturum kapanır.
