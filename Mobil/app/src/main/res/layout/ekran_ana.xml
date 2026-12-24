@@ -60,31 +60,65 @@
             android:maxLines="1" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Açık işler / tümü -->
-    <com.google.android.material.button.MaterialButtonToggleGroup
-        android:id="@+id/grpFiltre"
+    <!-- Durum filtresi. Çiplerde her durumdaki kayıt sayısı yazar; sağa kaydırılır. -->
+    <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:checkedButton="@+id/btnAcikIsler"
-        app:selectionRequired="true"
-        app:singleSelection="true">
+        android:scrollbars="none">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAcikIsler"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/grpFiltre"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Açık işler" />
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnTumu"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Tümü" />
-    </com.google.android.material.button.MaterialButtonToggleGroup>
+            <com.google.android.material.chip.Chip
+                android:id="@+id/cipAcik"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Açık işler" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/cipBeklemede"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Beklemede" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/cipDevam"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Devam ediyor" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/cipTamamlandi"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tamamlandı" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/cipTeslim"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Teslim edildi" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/cipIptal"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="İptal edildi" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/cipTumu"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tümü" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
 
     <TextView
         android:id="@+id/txtBos"
@@ -96,10 +130,17 @@
         android:textColor="@color/soluk_yazi"
         android:visibility="gone" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/lstKayitlar"
+    <!-- Liste aşağı çekilince kayıtlar sunucudan yeniden alınır. -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/yenile"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
-        android:layout_weight="1" />
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/lstKayitlar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 </LinearLayout>

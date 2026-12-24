@@ -66,6 +66,10 @@ bağlanır; telefonda girilen her şey masaüstünde de görünür.
 - **Parça ekle:** stok görülerek kullanılan parça eklenir, stoktan düşer. Yanlış parça uzun basılarak çıkarılır.
 - **Teslim et:** yapılan işlem, işçilik ücreti, ödeme ve müşterinin ekrana attığı imza. İmza teslim formuna basılır.
 - **Ara / WhatsApp:** müşteriyi tek dokunuşla arama ya da durumuna uygun mesajı WhatsApp'ta hazır açma.
+- **Cihaz hazır:** durum "Tamamlandı" olunca kayıtta büyük bir "müşteriye haber ver" butonu çıkar; tutarı da yazan
+  hazır mesajı WhatsApp'ta açılır. Altında müşteriye daha önce ne zaman, kimin haber verdiği yazar (masaüstünden
+  verilenler dahil).
+- **Liste:** ana ekranda durum çipleriyle (her birinde kayıt sayısı) süzme; liste aşağı çekilince yenilenir.
 
 Fotoğraflar telefonda küçültülüp (en fazla 1600 px) MongoDB'deki `fotograflar` koleksiyonuna yazılır. Telefonun
 galerisine düşmez, yüklendikten sonra telefondan silinir. 30 dakika kullanılmayan uygulamada oturum kapanır.
@@ -81,6 +85,32 @@ dotnet run --project Api --launch-profile mobil
 
 Sonra giriş ekranının altındaki "Sunucu" yazısına dokunup emülatörde `http://10.0.2.2:5050/`, gerçek telefonda
 bilgisayarın ağdaki adresini (örn. `http://192.168.1.20:5050/`) yazın. Şifresiz HTTP yalnızca debug derlemede açıktır.
+
+Render'ın ücretsiz planında sunucu bir süre kullanılmayınca uyur. Giriş ekranı açılınca sunucu uyandırılır ve
+altında durumu yazar ("Sunucu uyanıyor…", "Sunucu hazır"); ilk bağlantı bir dakika kadar sürebilir.
+
+### Release APK (gerçek kurulum için imzalı)
+
+Debug APK telefona kurulabilir ama Android'in ortak test anahtarıyla imzalıdır. İşletmede kullanılacak sürüm
+kendi anahtarınızla imzalanır. Anahtar bir kere oluşturulur ve **kaybedilmemelidir**: aynı uygulamanın
+güncellemeleri yalnızca aynı anahtarla kurulabilir. Anahtar ve şifreleri repoya girmez (`Mobil/.gitignore`).
+
+```bash
+cd Mobil
+keytool -genkeypair -v -keystore vulu-iys.jks -keyalg RSA -keysize 2048 -validity 10000 -alias vulu
+```
+
+Aynı klasörde `keystore.properties` dosyası oluşturun:
+
+```properties
+storeFile=vulu-iys.jks
+storePassword=anahtar-deposu-sifresi
+keyAlias=vulu
+keyPassword=anahtar-sifresi
+```
+
+Sonra `./gradlew assembleRelease` ile imzalı APK `app/build/outputs/apk/release/app-release.apk` olarak çıkar.
+`keystore.properties` yoksa release APK imzasız çıkar; debug derleme her zaman çalışır.
 
 ## Güvenlik: neden her şey API'den geçiyor
 

@@ -3,8 +3,11 @@ package com.vulu.iysmobil.yardimci;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.view.Gravity;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -20,6 +23,7 @@ import java.util.List;
 
 // "Fotoğraf çek" butonunun arkasındaki iş: kamera iznini ister, telefonun kamerasını açar,
 // çekilen fotoğrafı küçültür ve ekrandaki kutuya küçük resim olarak ekler.
+// Küçültme arka planda yapılır (ekran donmasın); o sırada kutuda dönen bir gösterge görünür.
 // Küçük resme uzun basılırsa fotoğraf listeden çıkarılır.
 // Yeni kayıt ve rapor ekranlarında kullanılır; ekranın onCreate'inde oluşturulmalıdır.
 public class FotografCekici {
@@ -28,6 +32,7 @@ public class FotografCekici {
     private final LinearLayout kutu;
     private final List<File> dosyalar = new ArrayList<>();
     private File cekilenDosya;
+    private int hazirlanan = 0; // arka planda küçültülmekte olan fotoğraf sayısı
 
     private final ActivityResultLauncher<String> izinIste;
     private final ActivityResultLauncher<Uri> kamera;
@@ -45,18 +50,62 @@ public class FotografCekici {
         });
 
         kamera = ekran.registerForActivityResult(new ActivityResultContracts.TakePicture(), cekildi -> {
-            if (cekildi && Fotograflar.kucult(cekilenDosya)) {
-                dosyalar.add(cekilenDosya);
-                kucukResimEkle(cekilenDosya);
-            } else if (cekilenDosya != null) {
-                cekilenDosya.delete();
-            }
+            File dosya = cekilenDosya;
             cekilenDosya = null;
+            if (!cekildi || dosya == null) {
+                if (dosya != null) dosya.delete();
+                return;
+            }
+            fotografiHazirla(dosya);
         });
     }
 
+    // 12 MP'lik bir fotoğrafı küçültmek yavaş telefonda bir saniyeyi bulabilir; bu yüzden arka planda yapılır.
+    private void fotografiHazirla(File dosya) {
+        hazirlanan++;
+        FrameLayout gosterge = hazirlaniyorKutusu();
+        kutu.addView(gosterge);
+
+        ArkaPlan.calistir(() -> {
+            boolean oldu = Fotograflar.kucult(dosya);
+            ArkaPlan.anaEkranda(() -> {
+                hazirlanan--;
+                if (ekran.isFinishing() || ekran.isDestroyed()) {
+                    dosya.delete();
+                    return;
+                }
+                kutu.removeView(gosterge);
+                if (oldu) {
+                    dosyalar.add(dosya);
+                    kucukResimEkle(dosya);
+                } else {
+                    dosya.delete();
+                    Yardimci.uyar(ekran, "Fotoğraf işlenemedi, tekrar çekin.");
+                }
+            });
+        });
+    }
+
+    // Fotoğraf hazırlanırken küçük resmin yerinde duran dönen gösterge.
+    private FrameLayout hazirlaniyorKutusu() {
+        int boyut = (int) (88 * ekran.getResources().getDisplayMetrics().density);
+        FrameLayout cerceve = new FrameLayout(ekran);
+        LinearLayout.LayoutParams yerlesim = new LinearLayout.LayoutParams(boyut, boyut);
+        yerlesim.setMarginEnd(boyut / 10);
+        cerceve.setLayoutParams(yerlesim);
+
+        ProgressBar donen = new ProgressBar(ekran);
+        cerceve.addView(donen, new FrameLayout.LayoutParams(boyut / 2, boyut / 2, Gravity.CENTER));
+        return cerceve;
+    }
+
+    // Kaydet'e basılmadan önce bakılır: hazırlanan fotoğraf varsa henüz gönderilmemelidir.
+    public boolean hazirlaniyorMu() {
+        return hazirlanan > 0;
+    }
+
     public void fotografCek() {
-        if (dosyalar.size() >= 10) {
+        if (dosyalar.size() + hazirlanan >= 10) {
             Yardimci.uyar(ekran, "Bir seferde en fazla 10 fotoğraf eklenebilir.");
             return;
         }

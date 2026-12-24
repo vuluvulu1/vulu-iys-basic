@@ -57,6 +57,33 @@
                     android:textColor="@color/soluk_yazi" />
             </LinearLayout>
 
+            <!-- Cihaz hazırsa (Tamamlandı) müşteriye haber vermek için öne çıkan buton.
+                 Altında daha önce haber verilip verilmediği yazar (masaüstünden verilenler dahil). -->
+            <LinearLayout
+                android:id="@+id/kutuHazir"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHazirHaber"
+                    style="@style/BuyukButon"
+                    android:backgroundTint="@color/yesil"
+                    android:text="Cihaz hazır: müşteriye haber ver"
+                    android:textColor="@color/arka" />
+
+                <TextView
+                    android:id="@+id/txtHaberDurumu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:textColor="@color/soluk_yazi"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
             <!-- İletişim ve form -->
             <LinearLayout
                 android:layout_width="match_parent"

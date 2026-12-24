@@ -68,6 +68,18 @@
             android:layout_marginTop="12dp"
             android:text="Giriş yap" />
 
+        <!-- Sunucunun hazır olup olmadığını gösterir. Render'ın ücretsiz planında sunucu uykudan uyanırken
+             ilk bağlantı bir dakika kadar sürebilir; teknisyen ne olduğunu bilsin diye burada yazılır. -->
+        <TextView
+            android:id="@+id/txtDurum"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:padding="8dp"
+            android:textColor="@color/soluk_yazi"
+            android:textSize="14sp" />
+
         <TextView
             android:id="@+id/txtSunucu"
             android:layout_width="wrap_content"
