@@ -82,8 +82,8 @@ WhatsApp</a>
 <div style="background: var(--kutu); border-radius: 8px; padding: 10px"><div style="font-size: 11px; color: var(--soluk-2)">Kritik stok</div><div style="font-family: var(--baslik-fontu); font-size: 24px; font-weight: 700; color: var(--kirmizi-acik)" data-say="2">2</div></div>
 <div style="background: var(--kutu); border-radius: 8px; padding: 10px; grid-column: span 2"><div style="font-size: 11px; color: var(--soluk-2)">Ödenmemiş tutar</div><div style="font-family: var(--baslik-fontu); font-size: 24px; font-weight: 700">1.850 ₺</div></div>
 </div>
-<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 12px">
-<div style="display: flex; gap: 10px; padding: 8px 10px; background: var(--yuzey); border-radius: 6px"><span style="color: var(--soluk-2)">SK-00040</span><span style="flex: 1">iPhone 11 · Emine Kurt</span><span class="durum-devam">Devam ediyor</span></div>
+<div id="vitrin-liste" style="margin-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 12px">
+<div style="display: flex; gap: 10px; padding: 8px 10px; background: var(--yuzey); border-radius: 6px"><span style="color: var(--soluk-2)">SK-00040</span><span style="flex: 1">iPhone 11 · Emine Kurt</span><span id="vitrin-durum" class="durum-devam">Devam ediyor</span></div>
 <div style="display: flex; gap: 10px; padding: 8px 10px; background: var(--yuzey); border-radius: 6px"><span style="color: var(--soluk-2)">SK-00039</span><span style="flex: 1">ThinkPad E14 · Ali Kılıç</span><span class="durum-tamam">Tamamlandı</span></div>
 </div>
 </div>
@@ -92,10 +92,11 @@ WhatsApp</a>
 <div class="vitrin-telefon" aria-hidden="true">
 <div style="display: flex; justify-content: space-between; font-size: 11px"><span style="font-weight: 600">Merhaba Emre</span><span style="color: var(--soluk-2)">Çıkış</span></div>
 <div style="background: var(--vurgu); color: var(--arka); border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 700; text-align: center">+ Yeni kayıt aç</div>
-<div style="border: 1px solid var(--cizgi-acik); border-radius: 10px; padding: 9px; font-size: 12px; font-weight: 600; text-align: center">QR okut</div>
+<div class="vitrin-qr" style="border: 1px solid var(--cizgi-acik); border-radius: 10px; padding: 9px; font-size: 12px; font-weight: 600; text-align: center">QR okut</div>
 <div style="background: var(--yuzey); border-radius: 8px; padding: 8px; font-size: 11px"><div style="color: var(--soluk-2)">SK-00036 · Devam ediyor</div><div>Redmi Note 12</div></div>
 <div style="background: var(--yuzey); border-radius: 8px; padding: 8px; font-size: 11px"><div style="color: var(--soluk-2)">SK-00038 · Beklemede</div><div>Galaxy S21</div></div>
 </div>
+<div class="vitrin-bildirim" aria-hidden="true">✓ WhatsApp mesajı hazır: "Cihazınız teslime hazır"</div>
 </div>
 <figcaption class="soluk-2" style="font-size: 14px">Ofisteki program ve teknisyenin telefonu aynı kayıtları anında görür.</figcaption>
 </figure>

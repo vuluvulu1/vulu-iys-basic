@@ -35,6 +35,34 @@ function menuyuDegistir(dugme, menu, acik) {
   return yeni;
 }
 
+// Döngüyü zamanlar: baslat() adımları sırayla isle(ad) ile işletir, "basaDon"da baştan başlar.
+// durdur() bekleyenleri siler ve görseli başa sarar. İkinci kez baslat() üst üste döngü kurmaz.
+function donguKontrolcusu(adimlar, isle, zaman = { setTimeout: (is, ms) => setTimeout(is, ms), clearTimeout: (n) => clearTimeout(n) }) {
+  let bekleyenler = [];
+
+  function temizle() {
+    bekleyenler.forEach((n) => zaman.clearTimeout(n));
+    bekleyenler = [];
+  }
+
+  function baslat() {
+    temizle();
+    adimlar.forEach((adim) => {
+      bekleyenler.push(zaman.setTimeout(() => {
+        isle(adim.ad);
+        if (adim.ad === "basaDon") baslat();
+      }, adim.ms));
+    });
+  }
+
+  function durdur() {
+    temizle();
+    isle("basaDon");
+  }
+
+  return { baslat, durdur };
+}
+
 // Telefondaki menü: ☰ açar/kapatır; menüdeki bir bağlantı ya da Esc kapatır.
 function menuyuBagla() {
   const dugme = document.querySelector(".menu-dugmesi");
@@ -89,12 +117,80 @@ function kaydirincaBelir() {
   ogeler.forEach((oge) => gozcu.observe(oge));
 }
 
+// Döngünün her adımı program görselinde ne değiştirir. Yalnızca programın gerçekten yaptığı işler gösterilir.
+function vitrinAdimi(ad) {
+  const liste = document.getElementById("vitrin-liste");
+  const durum = document.getElementById("vitrin-durum");
+  const bugun = document.querySelector("[data-bugun]");
+  const qr = document.querySelector(".vitrin-qr");
+  const bildirim = document.querySelector(".vitrin-bildirim");
+
+  if (ad === "yeniKayit") {
+    const satir = liste.firstElementChild.cloneNode(true);
+    satir.classList.add("yeni-satir");
+    const parcalar = satir.querySelectorAll("span");
+    parcalar[0].textContent = "SK-00041";
+    parcalar[1].textContent = "Galaxy A54 · Mert Aydın";
+    parcalar[2].removeAttribute("id");
+    parcalar[2].className = "durum-yeni";
+    parcalar[2].textContent = "Yeni";
+    liste.prepend(satir);
+    bugun.textContent = "3";
+  } else if (ad === "taramaBasla") {
+    qr.classList.add("tara");
+  } else if (ad === "durumTamam") {
+    qr.classList.remove("tara");
+    durum.className = "durum-tamam parla";
+    durum.textContent = "Tamamlandı";
+  } else if (ad === "bildirimGoster") {
+    bildirim.classList.add("goster");
+  } else if (ad === "bildirimGizle") {
+    bildirim.classList.remove("goster");
+  } else if (ad === "basaDon") {
+    liste.querySelectorAll(".yeni-satir").forEach((s) => s.remove());
+    durum.className = "durum-devam";
+    durum.textContent = "Devam ediyor";
+    bugun.textContent = bugun.dataset.say;
+    qr.classList.remove("tara");
+    bildirim.classList.remove("goster");
+  }
+}
+
+// Döngü yalnızca görsel ekrandayken ve sekme öndeyken çalışır; değilse durur ve başa sarar.
+function vitriniBaslat() {
+  const vitrin = document.querySelector(".vitrin");
+  const liste = document.getElementById("vitrin-liste");
+  if (!vitrin || !liste || !("IntersectionObserver" in window)) return;
+
+  // Yeni satır düşünce giriş bölümü zıplamasın: liste baştan 3 satırlık yer ayırır.
+  // Dar ekranda satırlar iki satıra kırılabildiği için en uzun satır esas alınır.
+  const enUzun = Math.max(...[...liste.children].map((s) => s.offsetHeight));
+  const bosluk = parseFloat(getComputedStyle(liste).rowGap) || 0;
+  liste.style.minHeight = (enUzun * 3 + bosluk * 2) + "px";
+
+  const dongu = donguKontrolcusu(DONGU_ADIMLARI, vitrinAdimi);
+  let ekranda = false;
+  let calisiyor = false;
+  function guncelle() {
+    const calismali = ekranda && document.visibilityState === "visible";
+    if (calismali && !calisiyor) dongu.baslat();
+    if (!calismali && calisiyor) dongu.durdur();
+    calisiyor = calismali;
+  }
+  new IntersectionObserver((girdiler) => {
+    ekranda = girdiler[0].isIntersecting;
+    guncelle();
+  }).observe(vitrin);
+  document.addEventListener("visibilitychange", guncelle);
+}
+
 if (typeof document !== "undefined") {
   menuyuBagla();
   if (document.documentElement.classList.contains("hareketli")) {
     sayaclariBaslat();
     kaydirincaBelir();
+    vitriniBaslat();
   }
 }
 
-if (typeof module !== "undefined") module.exports = { DONGU_ADIMLARI, sayacDegerleri, hareketAcikMi, menuyuDegistir };
+if (typeof module !== "undefined") module.exports = { DONGU_ADIMLARI, sayacDegerleri, hareketAcikMi, menuyuDegistir, donguKontrolcusu };

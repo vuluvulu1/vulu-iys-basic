@@ -107,3 +107,56 @@
 .hareketli .gozuk.gorundu { opacity: 1; transform: none; }
 /* Belirdikten sonra kartın kalkma hareketi gecikmesiz olsun */
 .hareketli .gozuk.gorundu:hover { transition-delay: 0s; }
+
+/* ---------- Döngü: kendi kendine çalışan program görseli (js/hareket.js) ---------- */
+.vitrin-bildirim { display: none; }
+
+.hareketli .vitrin-bildirim {
+  display: block;
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  max-width: calc(100% - 210px);
+  padding: 9px 12px;
+  border: 1px solid #3c5a37;
+  border-radius: 10px;
+  background: #22301f;
+  color: #cfe8cc;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 0.45s var(--yay), transform 0.45s var(--yay);
+  pointer-events: none;
+}
+.hareketli .vitrin-bildirim.goster { opacity: 1; transform: none; }
+
+/* Listeye düşen yeni kayıt */
+.hareketli .yeni-satir { animation: satirGel 0.6s var(--yay); }
+@keyframes satirGel { from { opacity: 0; transform: translateY(-10px); } }
+.durum-yeni { color: var(--vurgu-acik); font-weight: 600; }
+
+/* Durumu değişen rozet bir kez parlar */
+#vitrin-durum { display: inline-block; }
+.hareketli #vitrin-durum.parla { animation: parla 1s ease-out; }
+@keyframes parla { 30% { transform: scale(1.12); text-shadow: 0 0 12px rgba(139, 196, 138, 0.9); } }
+
+/* Telefonda QR okutulurken gidip gelen tarama çizgisi */
+.hareketli .vitrin-qr { position: relative; overflow: hidden; }
+.hareketli .vitrin-qr.tara::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, var(--vurgu-acik) 0 2px, transparent 2px);
+  animation: tara 1.2s ease-in-out 2;
+}
+@keyframes tara { 50% { transform: translateY(calc(100% - 2px)); } }
+
+@media (max-width: 640px) {
+  .hareketli .vitrin { padding-bottom: 60px; }
+  .hareketli .vitrin-bildirim { right: 0; left: 0; bottom: 8px; max-width: none; font-size: 12px; }
+}
