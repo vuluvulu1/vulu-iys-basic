@@ -58,6 +58,8 @@
 @keyframes telefonGel { from { opacity: 0; transform: translate(-30px, 20px) rotate(-4deg); } }
 
 /* ---------- Işık: program görselinin arkasında nefes alan sıcak ışık ---------- */
+/* Işık görselin dışına taşar; giriş bölümü yatay taşmayı keser, telefonda sayfa yana kaymaz. */
+.hareketli .giris-bolumu { overflow-x: clip; }
 .hareketli .vitrin { isolation: isolate; }
 .hareketli .vitrin::before {
   content: "";
@@ -105,8 +107,18 @@
   transition-delay: calc(var(--s, 0) * 90ms);
 }
 .hareketli .gozuk.gorundu { opacity: 1; transform: none; }
-/* Belirdikten sonra kartın kalkma hareketi gecikmesiz olsun */
-.hareketli .gozuk.gorundu:hover { transition-delay: 0s; }
+/* Beliren kartlar: belirme ve kalkma geçişleri birlikte; belirdikten sonra kalkma gecikmesiz.
+   (Bu kurallar .gozuk.gorundu'nun transform: none'unu kalkma anında yenmek için daha belirgindir.) */
+.hareketli .gozuk.kart,
+.hareketli .gozuk.kart-cizgili,
+.hareketli .gozuk.akis-kutu {
+  transition: opacity 0.7s var(--yay), transform 0.5s var(--yay), border-color 0.3s, box-shadow 0.3s;
+}
+@media (hover: hover) {
+  .hareketli .gozuk.gorundu.kart:hover,
+  .hareketli .gozuk.gorundu.kart-cizgili:hover,
+  .hareketli .gozuk.gorundu.akis-kutu:hover { transform: translateY(-4px); transition-delay: 0s; }
+}
 
 /* ---------- Döngü: kendi kendine çalışan program görseli (js/hareket.js) ---------- */
 .vitrin-bildirim { display: none; }

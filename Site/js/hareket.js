@@ -78,6 +78,8 @@ function menuyuBagla() {
       dugme.focus();
     }
   });
+  // Düğme artık çalışıyor: telefonda menü ☰ ile açılsın (css/hareket.css). hareket.js yüklenemezse menü açık kalır.
+  document.documentElement.classList.add("js-menu");
 }
 
 // Program görselindeki özet sayıları 0'dan hedefe sayarak getirir.
@@ -117,6 +119,16 @@ function kaydirincaBelir() {
   ogeler.forEach((oge) => gozcu.observe(oge));
 }
 
+// Yeni satır düşünce giriş bölümü zıplamasın: liste 3 satırlık yer ayırır. Dar ekranda satırlar iki satıra
+// kırılabildiği için en uzun satır esas alınır; ekran döndürülünce yer her yeni kayıttan önce yeniden ölçülür.
+function listeYeriniAyir(liste) {
+  liste.style.minHeight = "";
+  const satirlar = [...liste.children].filter((s) => !s.classList.contains("yeni-satir"));
+  const enUzun = Math.max(...satirlar.map((s) => s.offsetHeight));
+  const bosluk = parseFloat(getComputedStyle(liste).rowGap) || 0;
+  liste.style.minHeight = (enUzun * 3 + bosluk * 2) + "px";
+}
+
 // Döngünün her adımı program görselinde ne değiştirir. Yalnızca programın gerçekten yaptığı işler gösterilir.
 function vitrinAdimi(ad) {
   const liste = document.getElementById("vitrin-liste");
@@ -126,6 +138,7 @@ function vitrinAdimi(ad) {
   const bildirim = document.querySelector(".vitrin-bildirim");
 
   if (ad === "yeniKayit") {
+    listeYeriniAyir(liste);
     const satir = liste.firstElementChild.cloneNode(true);
     satir.classList.add("yeni-satir");
     const parcalar = satir.querySelectorAll("span");
@@ -162,11 +175,7 @@ function vitriniBaslat() {
   const liste = document.getElementById("vitrin-liste");
   if (!vitrin || !liste || !("IntersectionObserver" in window)) return;
 
-  // Yeni satır düşünce giriş bölümü zıplamasın: liste baştan 3 satırlık yer ayırır.
-  // Dar ekranda satırlar iki satıra kırılabildiği için en uzun satır esas alınır.
-  const enUzun = Math.max(...[...liste.children].map((s) => s.offsetHeight));
-  const bosluk = parseFloat(getComputedStyle(liste).rowGap) || 0;
-  liste.style.minHeight = (enUzun * 3 + bosluk * 2) + "px";
+  listeYeriniAyir(liste);
 
   const dongu = donguKontrolcusu(DONGU_ADIMLARI, vitrinAdimi);
   let ekranda = false;

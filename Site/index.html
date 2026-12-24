@@ -13,9 +13,8 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/hareket.css">
 <script>
-// JavaScript çalışıyorsa telefondaki menü ☰ düğmesiyle açılır; "hareketi azalt" kapalıysa sayfa hareketlenir
-// (css/hareket.css). Kural js/hareket.js'teki hareketAcikMi ile aynıdır.
-document.documentElement.classList.add("js-menu");
+// "Hareketi azalt" kapalıysa sayfa hareketlenir (css/hareket.css). Kural js/hareket.js'teki hareketAcikMi ile
+// aynıdır. Telefondaki ☰ menüsünü (js-menu) js/hareket.js, düğmeyi bağladıktan sonra açar.
 if (window.matchMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("hareketli");
 </script>
 </head>
