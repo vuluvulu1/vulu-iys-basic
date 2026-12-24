@@ -141,3 +141,31 @@ test("geniş ekranda ☰ yok, menü bugünkü gibi", async () => {
   assert.ok(!(await sayfa.locator("#ust-menu .menu-talep").isVisible()));
   await sayfa.close();
 });
+
+// Sahte API'li ama tarayıcı seçenekleri verilebilen sayfa (hareketi azalt, JavaScript kapalı).
+async function seceneklerleAc(secenekler) {
+  const sayfa = await tarayici.newPage({ viewport: { width: 1280, height: 900 }, ...secenekler });
+  await sayfa.route(API + "**", tamam);
+  await sayfa.goto(sunucu.adres + "/index.html");
+  return sayfa;
+}
+
+test("hareketi azalt açıkken her şey sabit", async () => {
+  const sayfa = await seceneklerleAc({ reducedMotion: "reduce" });
+  assert.strictEqual(await sayfa.evaluate(() => document.documentElement.classList.contains("hareketli")), false);
+  assert.deepStrictEqual(await sayfa.locator("[data-say]").allTextContents(), ["7", "3", "2", "2"]);
+  const satirSayisi = () => sayfa.locator("#vitrin-liste > div").count();
+  const once = await satirSayisi();
+  await sayfa.waitForTimeout(11000);
+  assert.strictEqual(await satirSayisi(), once);
+  await sayfa.close();
+});
+
+test("JavaScript kapalıyken içerik görünür", async () => {
+  const sayfa = await seceneklerleAc({ javaScriptEnabled: false });
+  assert.ok(await sayfa.locator("#talep-formu").isVisible());
+  assert.ok(await sayfa.locator(".fiyat-karti").isVisible());
+  await sayfa.setViewportSize({ width: 375, height: 812 });
+  assert.ok(await sayfa.locator("#ust-menu a[href='#ozellikler']").isVisible());
+  await sayfa.close();
+});

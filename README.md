@@ -207,6 +207,11 @@ vulu yazılımın vulu İYS'yi tanıttığı ve sattığı site. Üç parçası 
 Site düz HTML, CSS ve JavaScript'tir; derleme adımı ve npm paketi yoktur. `SiteApi` kendi veritabanını
 (`vulu_site`) kullanır; işletmelerin API'lerine ve veritabanlarına hiç bağlanmaz.
 
+Ana sayfadaki hareketler (kendi kendine çalışan program görseli, açılış, kaydırınca beliren bölümler) ve telefondaki
+☰ menüsü `Site/css/hareket.css` ile `Site/js/hareket.js`'tedir; döngüde görünen kayıt ve bildirim metinleri de
+`hareket.js`'tedir. Ziyaretçi "hareketi azalt" ayarını açtıysa ya da JavaScript kapalıysa sayfa sabit ve eksiksiz
+görünür.
+
 ### Bu bilgisayarda çalıştırma
 
 1. MongoDB'yi açın (varsayılan `mongodb://localhost:27017`). Atlas için `SiteApi/appsettings.Local.ornek.json`
