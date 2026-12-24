@@ -1,0 +1,42 @@
+// Ana sayfanın hareketleri: telefonda üst menü, açılış sayaçları, kaydırınca belirme ve kendi kendine çalışan
+// program görseli. Stiller css/hareket.css'te. "Hareketi azalt" açıksa ya da JavaScript yoksa sayfa sabit görünür.
+
+// Program görselindeki döngünün adımları: ms, döngü başladıktan sonraki an.
+const DONGU_ADIMLARI = [
+  { ms: 1400, ad: "yeniKayit" },
+  { ms: 3000, ad: "taramaBasla" },
+  { ms: 5500, ad: "durumTamam" },
+  { ms: 6000, ad: "bildirimGoster" },
+  { ms: 8800, ad: "bildirimGizle" },
+  { ms: 10500, ad: "basaDon" },
+];
+
+// Sayacın göstereceği sayılar: 1'den hedefe kadar.
+function sayacDegerleri(hedef) {
+  if (hedef <= 0) return [hedef];
+  const degerler = [];
+  for (let i = 1; i <= hedef; i++) degerler.push(i);
+  return degerler;
+}
+
+// Ziyaretçi "hareketi azalt" ayarını açmadıysa hareket açıktır.
+// (index.html'deki <head> betiği aynı kuralı satır içinde uygular.)
+function hareketAcikMi(pencere) {
+  if (!pencere.matchMedia) return false;
+  return !pencere.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+// Telefondaki menüyü açar ya da kapatır; acik verilmezse tersine çevirir. Yeni durumu döndürür.
+function menuyuDegistir(dugme, menu, acik) {
+  const yeni = acik === undefined ? !menu.classList.contains("acik") : acik;
+  menu.classList.toggle("acik", yeni);
+  dugme.setAttribute("aria-expanded", yeni ? "true" : "false");
+  dugme.setAttribute("aria-label", yeni ? "Menüyü kapat" : "Menüyü aç");
+  return yeni;
+}
+
+if (typeof document !== "undefined") {
+  // Tarayıcıdaki davranış sonraki adımlarda buraya eklenir.
+}
+
+if (typeof module !== "undefined") module.exports = { DONGU_ADIMLARI, sayacDegerleri, hareketAcikMi, menuyuDegistir };
