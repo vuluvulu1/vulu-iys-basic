@@ -1,0 +1,32 @@
+# /etc/caddy/Caddyfile'ın sonuna eklenen blok. Sayfalar /srv/vulu-iys-site/site'tan,
+# /api/* istekleri 127.0.0.1:5070'teki SiteApi'den gelir (yol değişmeden iletilir).
+iys.vuluvulu.com.tr {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security "max-age=31536000"
+		# Test süresince bütün site arama motorlarına kapalı. Yayına geçerken bu satır silinir.
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+
+	@yonetim path /yonetim.html /yonetim
+	header @yonetim {
+		X-Robots-Tag "noindex, nofollow"
+		X-Frame-Options DENY
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:5070
+	}
+
+	handle {
+		root * /srv/vulu-iys-site/site
+		@sayfalar not path /fontlar/* /img/*
+		header @sayfalar Cache-Control "no-cache"
+		try_files {path} {path}.html
+		file_server
+	}
+}

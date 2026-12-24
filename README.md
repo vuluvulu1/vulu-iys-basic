@@ -249,11 +249,40 @@ gerekmez.
      (`vulu` / `vulu1234`) açılır ve sunucu günlüğüne bir uyarı yazılır; o durumda girip hemen şifreyi değiştirin.
    - `Site__Adres`: statik sitenin adresi, örn. `https://vulu-site.onrender.com` (alan adı bağlanırsa o da
      virgülle eklenir). API yalnızca bu adreslerden gelen tarayıcı isteklerine izin verir.
-3. `Site/js/ayarlar.js` içindeki `apiAdresi`, `vulu-site-api`'nin Render adresine eşit olmalıdır (şu an
-   `https://vulu-site-api.onrender.com`). Render başka bir adres verirse bu satır değiştirilip gönderilir.
+3. Site `*.onrender.com` adresinden açıldığında `Site/js/ayarlar.js` API olarak
+   `https://vulu-site-api.onrender.com` adresini kullanır. Render başka bir adres verirse `apiAdresiBul` içindeki bu
+   satır değiştirilip gönderilir.
 
 Ücretsiz planda API 15 dakika istek almayınca uyur. Ana sayfa açılır açılmaz API'yi arka planda uyandırır;
 yönetim sayfası uyanmasını "Sunucu hazırlanıyor..." yazarak bekler.
+
+### Kendi sunucumuza (VDS) kurulum
+
+Site şu an `https://iys.vuluvulu.com.tr` adresinde, vulu VDS'inde çalışıyor. Sayfalar ve `SiteApi` aynı
+adrestedir: Caddy sayfaları sunar, `/api/*` isteklerini yalnızca `127.0.0.1:5070`'te dinleyen `SiteApi`'ye iletir.
+`Site/js/ayarlar.js` localhost ve Render dışındaki her adreste API olarak sayfanın kendi adresini kullanır.
+Örnek dosyalar `deploy/vds/` klasöründedir (gizli değer içermez):
+
+| Dosya | Sunucuda |
+|---|---|
+| `vulu-iys-site.service` | `/etc/systemd/system/vulu-iys-site.service` (kısıtlı `vuluiys` kullanıcısı, `MemoryMax=200M`) |
+| `site.env.ornek` | `/srv/vulu-iys-site/site.env` (izni 600; bağlantı dizesi ve ilk hesap burada) |
+| `Caddyfile.iys` | `/etc/caddy/Caddyfile` sonuna eklenen blok |
+
+VDS'te RAM az olduğu için derleme bu bilgisayarda yapılır. Güncelleme:
+
+```bash
+# sunucu (SiteApi) değiştiyse
+dotnet publish SiteApi -c Release -r linux-x64 --self-contained true -o bin/vds-api
+scp -r bin/vds-api/* vulu:/srv/vulu-iys-site/api/
+ssh vulu "systemctl restart vulu-iys-site"
+# yalnızca sayfalar değiştiyse
+scp -r Site/* vulu:/srv/vulu-iys-site/site/
+```
+
+Veritabanı, işletmelerin Atlas kümesinde ayrı `vulu_site` veritabanıdır; yalnızca bu veritabanına yetkili ayrı
+bir Atlas kullanıcısı kullanılır. Atlas "Network Access" listesinde VDS'in adresi olmalıdır. Test süresince
+Caddy bütün siteye `X-Robots-Tag: noindex` koyar; yayına geçerken `Caddyfile.iys` içindeki o satır silinir.
 
 ### Yayından önce doldurulacak yerler
 
